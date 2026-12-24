@@ -1233,12 +1233,20 @@
   .login-container .login-footer { margin-top: 14px; font-size: 0.75rem; }
   .login-container .login-notice { margin-bottom: 14px; border-radius: 12px; }
   body.dark .login-container { box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); }
+  /* v1.30 — No-1 — Login Loading overlay (center) — loading မပြီးမချင်း အောက်က ဘာမှ နှိပ်မရ */
+  .login-loading { position: absolute; inset: 0; z-index: 6; display: none; align-items: center; justify-content: center; background: rgba(244, 247, 251, 0.72); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  body.dark .login-loading { background: rgba(15, 23, 42, 0.65); }
+  .login-loading.on { display: flex; }
+  .login-loading-box { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 22px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18); }
+  .login-spinner { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #cfe4f7; border-top-color: #ef4444; animation: loginSpin 0.8s linear infinite; }
+  @keyframes loginSpin { to { transform: rotate(360deg); } }
+  .login-loading-txt { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
 
   /* ===== v1.28 — No-7 — Intro / Splash — Brand (v1.29: အပြာဖျောဖျောနောက်ခံ · Text အလင်းရောင်လေဖျက်မှု ဖြုတ်) ===== */
   .splash-screen { background: linear-gradient(165deg, #f4faff 0%, #e8f3fc 55%, #d6ebfb 100%); gap: 0; overflow: hidden; animation: splashBgIn 0.5s ease both; }
   .splash-logo { position: relative; z-index: 1; font-size: clamp(2.1rem, 10vw, 3.1rem); font-weight: 900; letter-spacing: -0.03em; display: flex; gap: 10px; align-items: baseline; animation: splashBrand 0.85s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
-  .splash-logo .red { color: #ef4444; }
-  .splash-logo .white { color: #2c86cf; }
+  .splash-logo .red { color: #ef4444; text-shadow: none; }
+  .splash-logo .white { color: #0f172a; text-shadow: none; }
   .splash-loader { position: relative; z-index: 1; width: 158px; height: 4px; margin-top: 22px; border-radius: 999px; background: #cfe4f7; overflow: hidden; }
   .splash-loader i { display: block; height: 100%; width: 45%; border-radius: 999px; background: linear-gradient(90deg, #ef4444 0%, #6cb8f2 60%, #3a97e0 100%); animation: splashLoad 1.25s cubic-bezier(0.55, 0.05, 0.45, 0.95) infinite; }
   @keyframes splashBgIn { from { opacity: 0; } to { opacity: 1; } }
@@ -1316,6 +1324,13 @@
     <div class="login-footer">
       <span id="noMemberTxt">Not a Premium Member yet?</span>
       <a href="https://t.me/SuperEaringWebbb_Bot" target="_blank" data-i18n="join_premium" id="tgJoin1">Join Premium</a>
+    </div>
+  </div>
+  <!-- v1.30 — No-1 — Login Loading — အလယ်မှာ သေးသေးလေး ပြ + loading မပြီးမချင်း အောက်က မနှိပ်ရ -->
+  <div id="loginLoading" class="login-loading" aria-hidden="true">
+    <div class="login-loading-box">
+      <div class="login-spinner"></div>
+      <div class="login-loading-txt" data-i18n="signing_in">Signing in…</div>
     </div>
   </div>
 </div>
@@ -2714,6 +2729,7 @@ const LOGIN_COOLDOWN_KEY = 'ckLoginCooldown';
 let loginCooldownTimer = null;
 
 function setLoginStatus(msg) { const el = $('loginStatus'); if (!msg) { el.classList.remove('show'); el.textContent = ''; } else { el.textContent = msg; el.classList.add('show'); } }
+function setLoginLoading(on) { const el = $('loginLoading'); if (!el) return; el.classList.toggle('on', !!on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); }
 function readLoginCooldown() { try { return JSON.parse(localStorage.getItem(LOGIN_COOLDOWN_KEY) || 'null'); } catch (e) { return null; } }
 function loginCooldownKey(phoneDigits, memberId) { return (phoneDigits || '') + '|' + (memberId || ''); }
 function loginCooldownLeft(key) {
@@ -2735,6 +2751,7 @@ function startLoginCooldownUi(seconds, persistKey) {
   stopLoginCooldownUi();
   const el = $('loginCooldown'), btn = $('loginBtn');
   let left = Math.max(1, Math.ceil(seconds));
+  setLoginLoading(false);
   loginBusy = true;
   if (persistKey) saveLoginCooldown(persistKey, left);
   const tick = () => {
@@ -2760,6 +2777,7 @@ function startLoginCooldownUi(seconds, persistKey) {
 }
 function resetLoginBtn() {
   const b = $('loginBtn');
+  setLoginLoading(false);
   loginBusy = false;
   if (loginCooldownTimer) { b.disabled = true; return; }
   b.disabled = false;
@@ -2784,6 +2802,7 @@ async function doLogin() {
   loginBusy = true;
   const btn = $('loginBtn');
   btn.disabled = true; btn.textContent = I18N[currentLang].signing_in;
+  setLoginLoading(true);
   if (!navigator.onLine) { resetLoginBtn(); return showError('phoneError', t('📶 အင်တာနက်မရှိပါ။', 'No internet connection.')); }
   const phone = $('loginPhone').value.trim();
   const password = $('loginPassword').value;
@@ -2825,6 +2844,7 @@ async function doLogin() {
       if (data.status === 'success') {
         cleanupLoginListener();
         clearLoginCooldown();
+        setLoginLoading(false);
         loginBusy = false;   // No-11 — Login အောင်မြင်ရင်လည်း flag ပြန်ဖြေ (Auto Log Out ပြီးရင် Login ခလုတ် ပြန်နှိပ်လို့ရအောင်)
         const account = data.account || {};
         account.phone = ckPhone;   // 95-ပါပြီးသား (engine account node နဲ့ တူ — REFRESH_BALANCE re-login အတွက်)
@@ -3418,7 +3438,10 @@ function isTrial() { const a = userData && userData.account; return !!(a && !Str
 function isPremium() { return !!(userData && userData.account && !isTrial() && userData.account.premiumActive === true); }
 
 function guardPremium() {
-  // v1.29 — No-3 — Try It's လိုပဲ Inactived လည်း Real/Demo Auto Betting unlock
+  // v1.30 — No-2 — Backend AUTO_BET_UNLOCK_ALL (true/false) အတိုင်း လိုက်နာ
+  //   true → Try It's / Actived / Inactived အားလုံး unlock · false → Premium Active ပဲ unlock
+  const a = userData && userData.account;
+  if (a && a.autoBetUnlockAll === false) return isPremium();
   return true;
 }
 
@@ -3848,8 +3871,8 @@ function abShowStartArea(running) {
   if ($('abStartArea')) $('abStartArea').style.display = running ? 'none' : '';
   if ($('abStopArea')) $('abStopArea').style.display = running ? '' : 'none';
   if (!running && $('abStopNote')) $('abStopNote').style.display = 'none';
-  // v1.29 — No-3 — Try It's / Inactived နှစ်ခုလုံး Real / Demo Auto Betting unlock
-  const locked = false;
+  // v1.30 — No-2 — Backend AUTO_BET_UNLOCK_ALL အတိုင်း lock/unlock
+  const locked = !guardPremium();
   ['abSlideDemo', 'abSlideReal'].forEach(id => { const el = $(id); if (el) el.classList.toggle('is-locked', locked); });
   const note = $('abPremiumNote');
   if (note) {
