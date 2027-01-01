@@ -1390,19 +1390,19 @@
             <div id="suBetTypeDDWrap"></div>
             <div class="cond-section" id="suSecCustomize">
               <div class="mini-label" data-i18n="st_amounts_label">Amounts (space-separated)</div>
-              <input type="text" id="suAmountsInput" class="num-input" placeholder="10 20 50 100" oninput="suSetAmounts(this.value)">
+              <input type="text" id="suAmountsInput" class="num-input" placeholder="100 200 500 1000" oninput="suSetAmounts(this.value)">
               <div id="suAmountsError" class="error-text"></div>
             </div>
             <div class="cond-section" id="suSecRisk">
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <div><div class="mini-label" data-i18n="st_base_amount">Base Amount</div><input type="number" id="suRiskBase" class="num-input" placeholder="100000" min="10" step="10" oninput="suSetRiskBase(this.value)"></div>
+                <div><div class="mini-label" data-i18n="st_base_amount">Base Amount</div><input type="number" id="suRiskBase" class="num-input" placeholder="100" min="100" step="100" oninput="suSetRiskBase(this.value)"></div>
                 <div><div class="mini-label" data-i18n="st_percentage">Percentage (%)</div><input type="number" id="suRiskPct" class="num-input" placeholder="5" min="1" max="100" oninput="suSetRiskPct(this.value)"></div>
               </div>
               <div id="suRiskError" class="error-text"></div>
             </div>
             <div class="cond-section" id="suSecMultiple">
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <div><div class="mini-label" data-i18n="st_base_amount">Base Amount</div><input type="number" id="suMultBase" class="num-input" placeholder="10" min="10" step="10" oninput="suSetMultBase(this.value)"></div>
+                <div><div class="mini-label" data-i18n="st_base_amount">Base Amount</div><input type="number" id="suMultBase" class="num-input" placeholder="100" min="100" step="100" oninput="suSetMultBase(this.value)"></div>
                 <div><div class="mini-label" data-i18n="st_multiplier">Multiplier (×)</div><input type="number" id="suMultVal" class="num-input" placeholder="2" min="2" oninput="suSetMultVal(this.value)"></div>
               </div>
               <div id="suMultError" class="error-text"></div>
@@ -3151,6 +3151,7 @@ function watchLive() {
   if (!userData || liveRef) return;
   liveRef = db.ref('ck_web_sessions/' + userData.chatId + '/live');
   liveHandler = liveRef.on('value', snap => applyLiveState(snap.val()));
+  try { betEnsureListeners(); } catch (e) {}   // No.2 — Trx hash value lookup အတွက် results feed ကို ကြိုချိတ်
   watchMessages();   // v1.24 — No-3 — Owner Panel messages listener (ခေါင်းလောင်း)
 }
 function stopLive() { if (liveRef && liveHandler) { try { liveRef.off('value', liveHandler); } catch (e) {} } liveRef = null; liveHandler = null; }
@@ -3171,7 +3172,8 @@ function attachLogs(runId) {
   logsHandler = logsRef.on('value', snap => {
     logsCache[runId] = snap.val() || {};
     renderLogs();
-    abOnLogs();   // Round-11 No-2 — Betting History + Terminal Logs + Statistics live update
+    abOnLogs();      // Round-11 No-2 — Betting History + Terminal Logs + Statistics live update
+    abNotifyLogs(runId);   // No.5 — Auto Betting notifications
   });
 }
 function stopLogs() { if (logsRef && logsHandler) { try { logsRef.off('value', logsHandler); } catch (e) {} } logsRef = null; logsHandler = null; }
@@ -3343,7 +3345,7 @@ function ablHistoryHtml(bets) {
     else if (oc === 'SKIP') { amtTxt = 'Skip'; amtCol = e.elSkip ? '#a78bfa' : '#d97706'; }
     else if (oc === 'Unpaid') { amtTxt = (Number(e.bet) || 0) > 0 ? ('Unpaid · ' + abKs(e.bet)) : 'Unpaid'; amtCol = '#6b7280'; }
     else { amtTxt = oc || '—'; amtCol = '#d97706'; }
-    const code = isTrx ? (e.hash || '') : (e.premium || '');
+    const code = isTrx ? (e.hash || abTrxHashLookup(e.period)) : (e.premium || '');
     const betType = e.side ? esc(e.side) : '—';
     return '<tr>' +
       '<td><span class="bt-ell" title="' + esc(String(e.period || '—')) + '">' + esc(String(e.period || '—')) + '</span></td>' +
@@ -3919,7 +3921,7 @@ function abBuildConfig(e, kind) {
     return null;
   }
   const game = e.game || abGameName();
-  const unit = game.indexOf('TRX') === 0 ? 100 : 10;
+  const unit = 100;   // No.4 — Base Amount 100 (WinGo/TRX အားလုံး)
   const ru = v => Math.max(unit, Math.round(Number(v) / unit) * unit);
   let amounts = [];
   const ba = e.betAmount || {};
@@ -4118,6 +4120,41 @@ function abReachedClose() {
   abReachedShownKey = String(ls.runId || '') + ':' + (ls.stopType || '');   // ဒီ run အတွက် ပိတ်ပြီးသား
 }
 
+// No.2 — Trx1Min hash value — log row မှာ hash မပါရင် results feed (globaltrx) ကနေ period နဲ့ ပြန်ရှာ
+function abTrxHashLookup(period) {
+  const p = String(period == null ? '' : period).trim();
+  if (!p) return '';
+  const list = betCache.trx || [];
+  for (let i = 0; i < list.length; i++) {
+    const r = list[i];
+    if (!r) continue;
+    if (String(r.period || r.issueNumber || '').trim() === p) return betHashOf(r);
+  }
+  return '';
+}
+// No.5 — Auto Betting notifications — log အသစ်ဝင်လာတိုင်း Bet Success / Win +K / Lose -K / Skip
+let abNotifSeen = {};
+function abNotifyLogs(runId) {
+  if (!runId) return;
+  const raw = logsCache[runId] || {};
+  const entries = Object.keys(raw).map(k => Object.assign({ id: k }, raw[k] || {})).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  let seen = abNotifSeen[runId];
+  if (!seen) { abNotifSeen[runId] = new Set(entries.map(e => e.id)); return; }   // ပထမဆုံးဖတ်ချိန် — အဟောင်း မပြ
+  const fresh = entries.filter(e => e.kind === 'bet' && !seen.has(e.id));
+  fresh.forEach(e => seen.add(e.id));
+  const keys = Object.keys(abNotifSeen);
+  if (keys.length > 8) keys.slice(0, keys.length - 8).forEach(k => { if (k !== runId) delete abNotifSeen[k]; });
+  if (!fresh.length) return;
+  if (!liveState || liveState.runId !== runId) return;
+  fresh.forEach(e => {
+    const oc = e.outcome || '';
+    const fK = n => Math.round(Number(n) || 0).toLocaleString('en-US');
+    if (oc === 'Unpaid') showToast('Bet Success', 'info', 1500);
+    else if (oc === 'WIN') showToast('Win +K' + fK((Number(e.bet) || 0) + (Number(e.winAmt) || 0)), 'success', 2200);
+    else if (oc === 'LOSE') showToast('Lose -K' + fK(e.bet), 'error', 2200);
+    else if (oc === 'SKIP') showToast('Skip', 'warning', 1500);
+  });
+}
 // ---- Logs → Betting History table + Statistics (bot format) + Terminal ----
 function abOnLogs() { abRenderBetHist(); abRenderTerm(); abRenderStats(); }
 function abRenderBetHist() {
@@ -4151,7 +4188,7 @@ function abRenderBetHist() {
     // v1.22 — N2 — Unpaid row မှာလည်း လောင်းထားတဲ့ amount ပြရမည် (backend Unpaid row မှာ bet amount ပါတယ်)
     else if (oc === 'Unpaid') { amtTxt = (Number(e.bet) || 0) > 0 ? ('Unpaid · ' + abKs(e.bet)) : 'Unpaid'; amtCol = '#6b7280'; }
     else { amtTxt = oc || '—'; amtCol = '#d97706'; }                                // Void = အဝါ
-    const code = isTrx ? (e.hash || '') : (e.premium || '');
+    const code = isTrx ? (e.hash || abTrxHashLookup(e.period)) : (e.premium || '');
     const numTxt = (e.draw === null || e.draw === undefined || e.draw === '' || isNaN(Number(e.draw))) ? '—' : String(Number(e.draw));   // v1.32 — No.3 — Num column
     // v1.18 — No-6 — no API trail in Betting History rows (betting data only)
     return '<tr>' +
@@ -4565,6 +4602,7 @@ function betEnsureListeners() {
           if (betPrevFirst[g.key] !== firstP) {
             betPrevFirst[g.key] = firstP;
             betCdAnchor[g.key] = Date.now();
+            betHoldStart[g.key] = 0;   // No.1 — result အသစ် ရောက် → hold ပြန်လွှတ်
           }
           betCache[g.key] = merged;
           betSettleGame(g.key, merged);   // Round-8 No-5 — unpaid bet တွေကို ရလဒ်နဲ့ အလိုအလျောက် စစ်မယ်
@@ -4572,6 +4610,7 @@ function betEnsureListeners() {
           // v1.16 — No-2 — Auto page Period = Run/Auto page game — ဒီ game ရဲ့ data ရောက်တိုင်း sync
           //   (Betting Page ရဲ့ betGame နဲ့ မတူနေတဲ့ အချိန်မျိုးမှာလည်း Run game Period အမြဲ အသစ်ဖြစ်နေမယ်)
           if (g.key === abGameKey()) betUpdateLuckyPeriod();
+          if (g.key === 'trx') { try { abRenderBetHist(); } catch (e) {} }   // No.2 — hash value feed update → Auto history refresh
         } else if (g.key === betGame) {
           betSetDot('connecting');
           betCache[g.key] = null;
@@ -4580,6 +4619,9 @@ function betEnsureListeners() {
       };
       ref.on('value', fn, () => {
         if (g.key === betGame) { betCache[g.key] = null; betRenderTable({ anim: 'auto' }); betSetDot('error'); }
+        // No.1 — listener error → ref ဖျက် — နောက် tick မှ ပြန် attach (History ထာဝရ ရပ်မနေရ)
+        try { ref.off('value', fn); } catch (e) {}
+        delete betRefs[g.key];
       });
       betRefs[g.key] = { ref: ref, fn: fn };
     } catch (error) { if (g.key === betGame) betSetDot('error'); }
@@ -4627,7 +4669,13 @@ async function platIssuePoll() {
           const prev = platIssue[k];
           const pi = { issueNumber: String(r.issueNumber), endAt: Date.now() + Math.max(0, Number(r.remainingMs) || 0), at: Date.now() };
           platIssue[k] = pi;
-          if (!prev || prev.issueNumber !== pi.issueNumber) { betUpdateLuckyPeriod(); abRenderPredLine(); }
+          if (!prev || prev.issueNumber !== pi.issueNumber) {
+            // No.1 — issue အသစ် → countdown anchor/hold reset (00:00 မှာ ပိတ်မနေရ)
+            betCdAnchor[k] = Date.now(); betHoldStart[k] = 0;
+            betPrevFirst[k] = pi.issueNumber;
+            if (k === betGame) betUpdateLuckyPeriod();
+            abRenderPredLine();
+          }
         }
       } catch (e) { /* backend offline — old anchor fallback keeps running */ }
     }
@@ -4645,12 +4693,13 @@ function periodOfLuckyCard(key) {
 }
 function betCdFor(key) {
   const pi = platIssue[key];
-  if (pi && pi.endAt && Date.now() - pi.at < 12000) {
-    // v1.29 — Sync — Result မရသေးခင် 00:00 မှာ ရပ်စောင့် (အများဆုံး 15s) — Result ရောက်တာနဲ့ ကျန်စက္ကန့်ကနေ ချက်ချင်းဆက်
+  // No.1 — platform round ပြီးသွားချိန် (endAt) ကုန်နေရင် ဒီ pi ကို မယုံ — anchor path ပြန်သုံး
+  if (pi && pi.endAt && Date.now() - pi.at < 12000 && pi.endAt > Date.now() - 1000) {
+    // v1.29 — Sync — Result မရသေးခင် 00:00 မှာ ရပ်စောင့် (အများဆုံး 8s) — Result ရောက်တာနဲ့ ကျန်စက္ကန့်ကနေ ချက်ချင်းဆက်
     //   Clock နဲ့ History/Period/Lucky Card ဂဏန်းတွေ တစ်ပြိုင်နက် ပြောင်းမယ် — Lock အချိန်လည်း platform အတိုင်း အတိအကျ
     if (betPendingPeriod(key)) {
       if (!betHoldStart[key]) betHoldStart[key] = Date.now();
-      if (Date.now() - betHoldStart[key] < 15000) return 0;
+      if (Date.now() - betHoldStart[key] < 8000) return 0;
     } else if (betHoldStart[key]) betHoldStart[key] = 0;
     return Math.max(0, Math.min(BET_CD[key], Math.ceil((pi.endAt - Date.now()) / 1000)));
   }
@@ -4686,6 +4735,8 @@ function betTickTimer() {
     abS2.textContent = ass[1];
   }
   platIssuePoll();   // v1.18 — keep platform period/countdown in sync with the backend (throttled 2.6 s)
+  // No.1 — feed listener သေသွားရင် ပြန် attach (Results History ရပ်မနေရ)
+  if (userData && (!betRefs.w30 || !betRefs.w1 || !betRefs.trx)) { try { betEnsureListeners(); } catch (e) {} }
   // v1.16 — No-2 — Game chip — Auto page ရဲ့ Game label (Run game အတိအကျ)
   const abChip = $('abGameChipTxt');
   if (abChip) {
@@ -4696,7 +4747,9 @@ function betTickTimer() {
   //   ရလဒ် ရောက်တာနဲ့ ချက်ချင်းရပ် · mirror feed ကို မစောင့်ဘူး
   if (userData) {
     const pending = betPendingPeriod(betGame);
-    if ((cd === 0 || pending) && !betResultPolling[betGame] && Date.now() > (betPollAfter[betGame] || 0)) {
+    const ancAge = betCdAnchor[betGame] ? (Date.now() - betCdAnchor[betGame]) : 0;
+    const stale = ancAge > (BET_CD[betGame] + 4) * 1000;   // No.1 — anchor ဟောင်းနေရင် (feed ရပ်) ရလဒ် ဆက်ယူ
+    if ((cd === 0 || pending || stale) && !betResultPolling[betGame] && Date.now() > (betPollAfter[betGame] || 0)) {
       betFetchResultsNow(betGame);
     }
   }
@@ -5617,7 +5670,7 @@ async function betFetchResultsNow(gameKey) {
   try {
     const latest0 = betLatestPeriod(gameKey);
     const want = (latest0 === null) ? null : latest0 + 1n;   // ဒီ period ရဲ့ ရလဒ် ရောက်မှ ရပ်မယ်
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 30; i++) {
       try {
         const r = await fbRpc('/results', { gameKey, pageSize: 10, pageNo: 1 }, 15000);   // v1.20 — Firebase bridge
         if (r && r.ok && Array.isArray(r.list) && r.list.length) {
@@ -5636,7 +5689,7 @@ async function betFetchResultsNow(gameKey) {
     }
   } finally {
     delete betResultPolling[gameKey];
-    betPollAfter[gameKey] = Date.now() + 4000;   // stalling ကာကွယ် — ၄ စက္ကန့် စောင့်ပြီးမှ ပြန်စ
+    betPollAfter[gameKey] = Date.now() + 1500;   // No.1 — stalling ကာကွယ် — 1.5s စောင့်ပြီးမှ ပြန်စ
   }
 }
 // No-3 — Balance Animation — Number တွေ ပြေလည်စွာ ပြောင်းသွားတာ ပြမယ်
@@ -5944,8 +5997,8 @@ function suSetMultBase(v) { suState.multBase = v; suValidateBaseLive(); }
 function suSetMultVal(v) { suState.multVal = v; }
 function suSetBs(v) { suState.bsCustom = v; suValidateBsLive(); }
 
-// ---- Base Amount — game အလိုက် (WinGo → 10 ကနေစ · TRX → 100 ကနေစ) ----
-function suGameBase() { return suState.game === 'TRX 1Min' ? 100 : 10; }
+// ---- Base Amount — No.4 — ဂိမ်းအားလုံး (WinGo/TRX) 100 ကနေစ ----
+function suGameBase() { return 100; }
 function suUpdateBaseMins() {
   const b = suGameBase();
   ['suRiskBase', 'suMultBase'].forEach(id => { const el = $(id); if (el) { el.min = b; el.step = b; } });
@@ -5958,13 +6011,13 @@ function suValidateBaseLive() {
   const rb = $('suRiskBase'), re = $('suRiskError');
   if (rb && re) {
     const v = parseInt(rb.value, 10) || 0;
-    if (v > 0 && v < b) { re.textContent = String(L.st_risk_err).split('{base}').join(b); re.classList.add('show'); rb.classList.add('invalid'); }
+    if (v > 0 && (v < b || v % b !== 0)) { re.textContent = String(L.st_risk_err).split('{base}').join(b); re.classList.add('show'); rb.classList.add('invalid'); }
     else { re.classList.remove('show'); rb.classList.remove('invalid'); }
   }
   const mb = $('suMultBase'), me = $('suMultError');
   if (mb && me) {
     const v = parseInt(mb.value, 10) || 0;
-    if (v > 0 && v < b) { me.textContent = String(L.st_mult_err).split('{base}').join(b); me.classList.add('show'); mb.classList.add('invalid'); }
+    if (v > 0 && (v < b || v % b !== 0)) { me.textContent = String(L.st_mult_err).split('{base}').join(b); me.classList.add('show'); mb.classList.add('invalid'); }
     else { me.classList.remove('show'); mb.classList.remove('invalid'); }
   }
 }
@@ -7084,9 +7137,11 @@ function suEditSetup(id) {
   st.game = SU_GAMES[e.game] ? e.game : 'WinGo 30Sec';
   const ba = e.betAmount || {};
   st.betType = 'customize'; st.amounts = ''; st.riskBase = ''; st.riskPct = ''; st.multBase = ''; st.multVal = '';
-  if (ba.t === 'riskMgmt') { st.betType = 'riskMgmt'; st.riskBase = String(ba.base != null ? ba.base : ''); st.riskPct = String(ba.pct != null ? ba.pct : ''); }
-  else if (ba.t === 'multiple') { st.betType = 'multiple'; st.multBase = String(ba.base != null ? ba.base : ''); st.multVal = String(ba.mult != null ? ba.mult : ''); }
-  else if (Array.isArray(ba.v)) st.amounts = ba.v.join(' ');
+  // No.4 — Base Amount 100 ကနေစ — Setup ဟောင်း (10 စတဲ့) ကို 100 သို့ အလိုအလျောက် မြှင့်
+  const cl100 = v => { const n = parseInt(v, 10) || 0; return n > 0 ? Math.max(100, Math.round(n / 100) * 100) : ''; };
+  if (ba.t === 'riskMgmt') { st.betType = 'riskMgmt'; st.riskBase = ba.base != null ? String(cl100(ba.base)) : ''; st.riskPct = String(ba.pct != null ? ba.pct : ''); }
+  else if (ba.t === 'multiple') { st.betType = 'multiple'; st.multBase = ba.base != null ? String(cl100(ba.base)) : ''; st.multVal = String(ba.mult != null ? ba.mult : ''); }
+  else if (Array.isArray(ba.v)) st.amounts = ba.v.map(v => cl100(v)).join(' ');
   const bs = e.bettingSystem || {};
   st.bsCustom = '';
   st.aiKey = SU_AI_KEYS[0]; st.followKey = SU_FOLLOW_KEYS[0]; st.predKey = '';
