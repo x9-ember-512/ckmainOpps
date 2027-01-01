@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>SuperSel Earing — BigWin Betting</title>
+<title>SuperSel Earing — CK Betting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
@@ -15,8 +15,8 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    /* No-2 — Main Color = အစိမ်းနု (Soft Light Green) — BigWin theme (CkMain = Soft Light Blue) */
-    --ck-1: #a8e6b0; --ck-2: #4cbb6c; --ck-text: #1f8a4c; --ck-bg: #eefaf1;
+    /* Round-6 No-2 — Main Color = အပြာအနု (Soft Light Blue) — indigo/violet အစားထိုး */
+    --ck-1: #6cb8f2; --ck-2: #3a97e0; --ck-text: #2c86cf; --ck-bg: #e8f3fc;
     --green: #16a34a; --green-bg: #f0fdf4; --green-text: #15803d;
     --red: #dc2626; --red-bg: #fef2f2; --red-text: #b91c1c;
     --orange: #ea580c; --orange-bg: #fff7ed;
@@ -32,7 +32,7 @@
     --below-brand: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   }
   body.dark {
-    --ck-1: #7ed99a; --ck-2: #4cbb6c; --ck-text: #a3e9b8; --ck-bg: rgba(76, 187, 108, 0.14);
+    --ck-1: #4dabea; --ck-2: #3a97e0; --ck-text: #7bbdf0; --ck-bg: rgba(58, 151, 224, 0.14);
     --green-bg: rgba(34, 197, 94, 0.14); --green-text: #86efac;
     --red-bg: rgba(239, 68, 68, 0.14); --red-text: #fca5a5;
     --orange-bg: rgba(249, 115, 22, 0.14);
@@ -55,11 +55,11 @@
   /* Game Cards — button.html ရဲ့ Design အတိအကျ */
   .bt-games { display: flex; gap: 10px; justify-content: center; background-color: #f4f4f4; padding: 10px; border-radius: 16px; margin-bottom: 14px; }
   .bt-card { flex: 1 1 0; min-width: 0; max-width: 118px; padding: 14px 8px 12px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; background-color: transparent; color: #333333; user-select: none; font-family: inherit; }
-  .bt-card.active { background-color: var(--ck-2); color: #ffffff; box-shadow: 0 4px 10px rgba(76, 187, 108, 0.32); }
+  .bt-card.active { background-color: var(--ck-2); color: #ffffff; box-shadow: 0 4px 10px rgba(58, 151, 224, 0.32); }
   .bt-clock-w { width: 52px; height: 52px; border-radius: 50%; border: 3px solid #e0e0e0; display: flex; align-items: center; justify-content: center; margin-bottom: 9px; background-color: #ffffff; transition: all 0.2s ease; flex-shrink: 0; }
-  .bt-card.active .bt-clock-w { border-color: #ffffff; background-color: #3a9d58; }
+  .bt-card.active .bt-clock-w { border-color: #ffffff; background-color: #2580c7; }
   .bt-clock-in { width: 42px; height: 42px; border-radius: 50%; background-color: #9c8f8a; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; }
-  .bt-card.active .bt-clock-in { background-color: #46ad64; }
+  .bt-card.active .bt-clock-in { background-color: #1bb5a6; }
   .bt-clock-svg { width: 27px; height: 27px; }
   /* v1.14 — No-1 — Run လုပ်နေစဉ် Game switch lock — မှိန်ပြီး နှိပ်လို့မရ (Stop ပြီးရင် ပြန်ဖွင့်) */
   .bt-card.locked { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.35); }
@@ -118,7 +118,7 @@
   }
 
   /* ===== Splash ===== */
-  .splash-screen { position: fixed; inset: 0; z-index: 1000; background: linear-gradient(160deg, #145a2e 0%, #2f9e57 55%, #a8e6b0 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; }
+  .splash-screen { position: fixed; inset: 0; z-index: 1000; background: linear-gradient(160deg, #0d4a7c 0%, #2a86cf 55%, #6cb8f2 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; }
   .splash-logo { font-size: clamp(2rem, 9vw, 3rem); font-weight: 900; letter-spacing: -0.03em; display: flex; gap: 10px; align-items: baseline; }
   /* Round-7 No-1 — Splash Brand — SuperSel = အနီရင့် (Login Page အတိအကျ) · Earing = အဖြူ ·
      အရမ်းတောက်တောက်မလုပ်ဘူး — နဲနဲအရောင်တင်ပြီး ဖျော့တဲ့ပုံစံဟောင်း (#fecaca) ပြင် */
@@ -398,7 +398,7 @@
   .toast.show { opacity: 1; transform: translateY(0) scale(1); }
   .toast-icon { width: 19px; height: 19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 8.5px; }
   .toast.success .toast-icon { background: rgba(34, 197, 94, 0.15); color: #16a34a; }
-  .toast.info .toast-icon { background: rgba(76, 187, 108, 0.15); color: #1f8a4c; }
+  .toast.info .toast-icon { background: rgba(58, 151, 224, 0.15); color: #2a86cf; }
   .toast.error .toast-icon { background: rgba(239, 68, 68, 0.15); color: #dc2626; }
   .toast.warning .toast-icon { background: rgba(245, 158, 11, 0.15); color: #d97706; }
   .toast.neutral .toast-icon { background: var(--bg-inset); color: var(--text-muted); }   /* Round-9 No-2a — Bet Success = ခဲရောင် */
@@ -425,12 +425,12 @@
   .ab-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 8px; font-size: 0.62rem; font-weight: 800; background: rgba(255,255,255,0.17); color: #ffffff; border: 1px solid rgba(255,255,255,0.42); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; height: 23px; text-shadow: 0 1px 2px rgba(9,45,82,0.25); }
   .ab-chip i { flex: 0 0 auto; color: #7ef0ae; }
   .ab-chip.off { background: rgba(255,255,255,0.11); color: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.34); }
-  .ab-chip.off i { color: #c9f5d6; }
-  .ab-chip.lv { background: rgba(255,255,255,0.32); color: #1f8a4c; border-color: rgba(255,255,255,0.62); text-shadow: none; }
-  .ab-chip.lv i { color: #1f8a4c; }
+  .ab-chip.off i { color: #ffd98a; }
+  .ab-chip.lv { background: rgba(255,255,255,0.32); color: #0b5ed7; border-color: rgba(255,255,255,0.62); text-shadow: none; }
+  .ab-chip.lv i { color: #0b5ed7; }
   /* v1.7 — Ability status chip — Actived = အဖြူ + အစိမ်း icon · Inactive = အဖြူ + အဝါ icon (အပြာကတ်ပေါ် ထင်းထင်းရှား) */
   .ab-chip.ina { background: rgba(255,255,255,0.11); color: rgba(255,255,255,0.95); border: 1px dashed rgba(255,255,255,0.48); }
-  .ab-chip.ina i { color: #c9f5d6; }
+  .ab-chip.ina i { color: #ffd98a; }
   /* v1.14 — No-4 — AB Lucky Card — Time box ကို Period Number အရွယ်အစားလောက်ထိ သေးလိုက်မယ် (28×34/font20 → 19×23/font12.5) */
   .ab-lucky .time-box { width: 19px; height: 23px; border-width: 1px; border-radius: 4px; font-size: 12.5px; }
   .ab-lucky .time-colon { font-size: 12.5px; margin: 0 1px; }
@@ -524,7 +524,7 @@
   .ab-term-line.dim { color: var(--text-muted); }
   .ab-term-line.win { color: #16a34a; }
   .ab-term-line.lose { color: #dc2626; }
-  .ab-term-line.sys { color: #1f8a4c; }
+  .ab-term-line.sys { color: #2563eb; }
   .ab-term-line.abl { color: #d97706; }
   .ab-choose-overlay { position: fixed; inset: 0; z-index: 970; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; padding: 18px; }
   .ab-choose-overlay.show { display: flex; }
@@ -773,9 +773,9 @@
   /* ---- No-2 — Lucky Card (card.html အတိအကျ Size — ချဲ့ထား · Ticket cutouts) — Round-7: အပြာနု + Balls Row ---- */
   .lucky-card {
     position: relative; width: 100%; padding: 22px 20px 26px; margin: 0 0 8px;   /* History Box နဲ့ နီနီကပ် (8px) · Button ၃ ခုနဲ့ ခွာ (bt-games margin 22px) */
-    background: linear-gradient(135deg, #5bc97d 0%, #a8e6b0 100%);
+    background: linear-gradient(135deg, #4fa9ec 0%, #7cc0f4 100%);
     border-radius: 14px; color: #ffffff;
-    box-shadow: 0 8px 20px rgba(76, 187, 108, 0.30);
+    box-shadow: 0 8px 20px rgba(79, 169, 236, 0.30);
     -webkit-mask-image:
       radial-gradient(circle 10px at 0 62%, transparent 98%, #000 100%),
       radial-gradient(circle 10px at 100% 62%, transparent 98%, #000 100%),
@@ -854,7 +854,7 @@
   .bt-tab { flex: 1 1 0; min-width: 0; padding: 11px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-muted); font-size: 0.8125rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
   .bt-tab i { font-size: 0.78rem; }
   .bt-tab:active { transform: scale(0.98); }
-  .bt-tab.selected { background: var(--ck-2); border-color: var(--ck-2); color: #ffffff; box-shadow: 0 4px 12px rgba(76, 187, 108, 0.30); }
+  .bt-tab.selected { background: var(--ck-2); border-color: var(--ck-2); color: #ffffff; box-shadow: 0 4px 12px rgba(58, 151, 224, 0.30); }
   /* Round-9 No-1a — Narrow screen (≤360px) မှာ tab စာလုံးရှည် ဘယ်ညာ ကျော်မသွားအောင် — စာလုံး အပြည့်အစား နှစ်ကြောင်းခွဲပြ */
   @media (max-width: 360px) {
     .bt-tab { white-space: normal; line-height: 1.3; padding: 9px 4px; font-size: 0.75rem; }
@@ -883,7 +883,7 @@
   .bt-lock-cover.show { display: flex; animation: btLockIn 0.22s ease; }
   @keyframes btLockIn { from { opacity: 0; } to { opacity: 1; } }
   .bt-lock-digits { display: flex; gap: clamp(12px, 5vw, 26px); }
-  .bt-lock-digit { width: clamp(52px, 17vw, 68px); height: clamp(70px, 22vw, 88px); background: #ffffff; border-radius: clamp(14px, 4.5vw, 20px); display: flex; align-items: center; justify-content: center; font-size: clamp(38px, 12vw, 52px); font-weight: 700; color: #4cbb6c; font-variant-numeric: tabular-nums; box-shadow: 0 10px 26px rgba(8, 20, 35, 0.35); }
+  .bt-lock-digit { width: clamp(52px, 17vw, 68px); height: clamp(70px, 22vw, 88px); background: #ffffff; border-radius: clamp(14px, 4.5vw, 20px); display: flex; align-items: center; justify-content: center; font-size: clamp(38px, 12vw, 52px); font-weight: 700; color: #3a97e0; font-variant-numeric: tabular-nums; box-shadow: 0 10px 26px rgba(8, 20, 35, 0.35); }
 
   /* Chats — Round-9 No-1a — Period အပြည့်အစား အပေါ်တန်း · အောက်တန်းမှာ ဂဏန်း 0-9 mini balls + B/S badge —
      Phone size (320px တောင်) မှာ ဘယ်ညာ ဆွဲစရာ မလိုပဲ တစ်ခါထဲ အပြည့်ပေါ်မယ် (Results History ပြင်ခဲ့သလို) */
@@ -934,7 +934,7 @@
   #bsWReal.selected { background: #16a34a; border-color: #16a34a; }   /* Real selected = အစိမ်းရောင်တောက်တောက် (Glow မသုံးရ) */
   .bs-w-chip.disabled { opacity: 0.45; cursor: not-allowed; }
   .bs-lock { display: flex; align-items: center; gap: 5px; font-size: 0.6875rem; font-weight: 700; color: var(--text-muted); cursor: pointer; user-select: none; flex: 0 0 auto; }
-  .bs-lock input { width: 15px; height: 15px; accent-color: #4cbb6c; cursor: pointer; }
+  .bs-lock input { width: 15px; height: 15px; accent-color: #3a97e0; cursor: pointer; }
   .bs-foot { display: flex; border-top: 1px solid var(--border); }
   .bs-cancel { flex: 1 1 0; padding: 13px 8px; border: none; background: var(--bg-page); color: var(--text-muted); font-size: 0.875rem; font-weight: 700; font-family: inherit; cursor: pointer; border-radius: 0 0 0 18px; }
   .bs-total { flex: 1.6 1 0; padding: 13px 8px; border: none; background: #eda54a; color: #ffffff; font-size: 0.875rem; font-weight: 800; font-family: inherit; cursor: pointer; border-radius: 0 0 18px 0; }
@@ -995,7 +995,7 @@
   .de-btns { display: flex; gap: 9px; margin-top: 14px; }
   .de-btn { flex: 1 1 0; padding: 11px 10px; border-radius: 12px; font-size: 0.8125rem; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s ease; border: 1px solid var(--border); background: var(--bg-page); color: var(--text-muted); }
   .de-btn:active { transform: scale(0.98); }
-  .de-btn.ok { background: var(--ck-2); border-color: var(--ck-2); color: #ffffff; box-shadow: 0 4px 12px rgba(76, 187, 108, 0.30); }
+  .de-btn.ok { background: var(--ck-2); border-color: var(--ck-2); color: #ffffff; box-shadow: 0 4px 12px rgba(58, 151, 224, 0.30); }
 
   /* ---- No-3 — Results History Animation — Game ပြောင်း / Result အသစ် — Row တစ်ကြောင်းချင်း ပေါ်လာ ---- */
   .bt-hist-table tbody tr.bt-row-in { animation: btRowIn 0.34s cubic-bezier(0.22, 0.9, 0.32, 1) both; }
@@ -1005,7 +1005,7 @@
 
   /* ---- No-3 — Balance Amount — Glass Box + Odometer Roll Animation ---- */
   .bt-bal { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; border-radius: 14px; padding: 11px 14px; margin-bottom: 10px; position: relative; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
-  .bt-bal::after { content: ''; position: absolute; right: -26px; top: -26px; width: 96px; height: 96px; background: radial-gradient(circle, rgba(76, 187, 108, 0.14), transparent 70%); pointer-events: none; }
+  .bt-bal::after { content: ''; position: absolute; right: -26px; top: -26px; width: 96px; height: 96px; background: radial-gradient(circle, rgba(58, 151, 224, 0.14), transparent 70%); pointer-events: none; }
   /* Round-8 No-1 — Real Box = အစိမ်းဖျော့ဖျော့ · Demo Box = အဝါရောင်ဖျော့ဖျော့ — Box ကိုပဲ အရောင်သွင်းမယ် */
   .bt-bal.real { background: var(--bal-real-bg); border-color: var(--bal-real-bd); }
   .bt-bal.real::after { background: radial-gradient(circle, rgba(34, 197, 94, 0.14), transparent 70%); }
@@ -1238,17 +1238,17 @@
   body.dark .login-loading { background: rgba(15, 23, 42, 0.65); }
   .login-loading.on { display: flex; }
   .login-loading-box { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 22px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18); }
-  .login-spinner { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #c8efd4; border-top-color: #ef4444; animation: loginSpin 0.8s linear infinite; }
+  .login-spinner { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #cfe4f7; border-top-color: #ef4444; animation: loginSpin 0.8s linear infinite; }
   @keyframes loginSpin { to { transform: rotate(360deg); } }
   .login-loading-txt { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); }
 
   /* ===== v1.28 — No-7 — Intro / Splash — Brand (v1.29: အပြာဖျောဖျောနောက်ခံ · Text အလင်းရောင်လေဖျက်မှု ဖြုတ်) ===== */
-  .splash-screen { background: linear-gradient(165deg, #f4fdf6 0%, #e9f9ee 55%, #d8f3e0 100%); gap: 0; overflow: hidden; animation: splashBgIn 0.5s ease both; }
+  .splash-screen { background: linear-gradient(165deg, #f4faff 0%, #e8f3fc 55%, #d6ebfb 100%); gap: 0; overflow: hidden; animation: splashBgIn 0.5s ease both; }
   .splash-logo { position: relative; z-index: 1; font-size: clamp(2.1rem, 10vw, 3.1rem); font-weight: 900; letter-spacing: -0.03em; display: flex; gap: 10px; align-items: baseline; animation: splashBrand 0.85s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
   .splash-logo .red { color: #ef4444; text-shadow: none; }
   .splash-logo .white { color: #0f172a; text-shadow: none; }
-  .splash-loader { position: relative; z-index: 1; width: 158px; height: 4px; margin-top: 22px; border-radius: 999px; background: #c8efd4; overflow: hidden; }
-  .splash-loader i { display: block; height: 100%; width: 45%; border-radius: 999px; background: linear-gradient(90deg, #ef4444 0%, #a8e6b0 60%, #4cbb6c 100%); animation: splashLoad 1.25s cubic-bezier(0.55, 0.05, 0.45, 0.95) infinite; }
+  .splash-loader { position: relative; z-index: 1; width: 158px; height: 4px; margin-top: 22px; border-radius: 999px; background: #cfe4f7; overflow: hidden; }
+  .splash-loader i { display: block; height: 100%; width: 45%; border-radius: 999px; background: linear-gradient(90deg, #ef4444 0%, #6cb8f2 60%, #3a97e0 100%); animation: splashLoad 1.25s cubic-bezier(0.55, 0.05, 0.45, 0.95) infinite; }
   @keyframes splashBgIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes splashBrand { 0% { opacity: 0; transform: translateY(14px) scale(0.94); } 100% { opacity: 1; transform: none; } }
   @keyframes splashLoad { 0% { transform: translateX(-110%); } 100% { transform: translateX(240%); } }
@@ -1291,7 +1291,7 @@
   <div class="login-container">
     <div class="login-header">
       <h1 class="login-title"><span class="red">SuperSel</span> <span class="black">Earing</span></h1>
-      <p class="login-subtitle" id="loginSubtitle">BigWin Betting Web — Sign in to continue.</p>
+      <p class="login-subtitle" id="loginSubtitle">CK Betting Web — Sign in to continue.</p>
     </div>
     <div id="loginNotice" class="login-notice"></div>
     <div class="input-group">
@@ -1367,7 +1367,7 @@
       <div id="quickFlow" style="display:none;">
         <div class="card" id="quickCodeCard">
           <div class="card-title"><span class="step-num">1</span><span data-i18n="st_quick_title">Quick SetUp Code</span></div>
-          <input type="text" id="quickCodeInput" class="num-input" placeholder="BW-XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase; letter-spacing:0.03em;" autocomplete="off" spellcheck="false">
+          <input type="text" id="quickCodeInput" class="num-input" placeholder="CK-XXXX-XXXX-XXXX-XXXX" style="text-transform:uppercase; letter-spacing:0.03em;" autocomplete="off" spellcheck="false">
           <div id="quickCodeError" class="error-text"></div>
           <div class="btn-row"><button class="btn btn-primary" id="quickConfirmBtn" onclick="quickCodeConfirm()" data-i18n="st_confirm">Confirm</button></div>
         </div>
@@ -1702,7 +1702,7 @@
           <div class="bt-hist-empty" id="abBhEmpty" style="display:none;"><span data-i18n="ab_bh_empty">No bets yet — will appear when the Auto run starts</span></div>
         </div>
 
-        <!-- Statistics & History — bigwinmain.js bot format အတိအကျ -->
+        <!-- Statistics & History — ckmain.js bot format အတိအကျ -->
         <div class="card" style="margin-top:10px; display:none;" id="abPaneSt">
           <div class="card-title"><i class="fa-solid fa-circle-info" style="margin-right:6px;"></i><span data-i18n="ab_st_info">Betting Info</span></div>
           <div id="abStInfo"></div>
@@ -2033,8 +2033,8 @@
 <div id="toastContainer"></div>
 <script>
 // =====================================================================
-// BigWinMain.html — SuperSel Earing CK Betting Web (v1.14.0 — Round-14)
-// v1.14 corrections/additions (backend BigWinBackend.js v1.8 နဲ့ တွဲသုံး):
+// CkMain.html — SuperSel Earing CK Betting Web (v1.14.0 — Round-14)
+// v1.14 corrections/additions (backend CkBackend.js v1.8 နဲ့ တွဲသုံး):
 //   No-1 — Game switch lock — Demo/Real Auto Betting run လုပ်နေစဉ် .bt-card game buttons
 //     lock (dim 0.4 + not-allowed) · နှိပ်ရင် Toast («Stop လုပ်ပြီးမှ ပြောင်း») · Stop ပြီးရင်
 //     အလိုအလျောက် unlock (abSyncLive → betGameLockRefresh)။
@@ -2089,7 +2089,7 @@
 //   No-4 — AB Lucky Card — Time box သေးလိုက်မယ် (19×23 · font 12.5 — period number အရွယ်) ·
 //     Period/Time အောက်မှ အသစ်တန်း "Betting System Prediction - Big | Betting Type - Big"
 //     (system prediction vs တကယ်လောင်းတဲ့ type — အောက်မှ dashed line → Ability chips)။
-// BigWinMain.html — SuperSel Earing CK Betting Web (v1.10.0 — Round-10)
+// CkMain.html — SuperSel Earing CK Betting Web (v1.10.0 — Round-10)
 // v1.10 corrections/additions: No-1 Bet History now shows whether the bet used
 //   Demo or Real balance — a tiny quiet stamp sits under the big/small badge
 //   (Demo = pale yellow, Real = pale green on a dark mini pill) · No-2 Results
@@ -2147,7 +2147,7 @@
 //   multipliers, Demo/Real select and a Lock checkbox (lock state persists in
 //   the member's local memory); Total amount = chip × quantity — Demo bets
 //   deduct the local demo balance, Real bets go through the new engine
-//   MANUAL_BET command (CkBackend v1.4 — bigwinmain.js apiPlaceBet flow:
+//   MANUAL_BET command (CkBackend v1.4 — ckmain.js apiPlaceBet flow:
 //   GameBetting/GameTRXBetting, selectType big=13/small=14, typeId 30/1/13)
 //   and the platform settles the real balance; No-5 Bet History replaces
 //   Coming Soon with real rows — big/small badge + period + datetime +
@@ -2189,7 +2189,7 @@
 //   save + duplicate-name "(1)" · No-11 loginBusy reset (auto-logout re-login
 //   fix) · No-12 .fit1 auto-fit one-line text · Ideas: history search, rename,
 //   Text Size S/M/L.
-// Login:   bigwin_web_login/{reqId}        (BigWinBackend.js validates the Member ID
+// Login:   ck_web_login/{reqId}        (CkBackend.js validates the Member ID
 //                                        first — webuid-issued IDs only, "Wrong
 //                                        Member ID" otherwise — then logs into
 //                                        the CK platform and resolves premium
@@ -2197,18 +2197,18 @@
 //                                        Phone: user types WITHOUT 95 (e.g.
 //                                        1230000) — the web adds the 95 prefix
 //                                        (→ 951230000) before sending.
-// Session: bigwin_web_sessions/{chatId}/auth + /account (engine writes account)
+// Session: ck_web_sessions/{chatId}/auth + /account (engine writes account)
 // Commands (v1.22 — B-3.5 — doc drift fix — v1.9b queue contract အတိအကျ):
-//   primary   bigwin_web_commands/{chatId}/{reqId}   (sessionToken gated)
-//   fallback  bigwin_web_sessions/{chatId}/commands  (default rules writable)
+//   primary   ck_web_commands/{chatId}/{reqId}   (sessionToken gated)
+//   fallback  ck_web_sessions/{chatId}/commands  (default rules writable)
 //   actions   START / STOP / REFRESH_BALANCE / SYNC_ISSUE (+ RPC bridge for Real)
-// Live:     bigwin_web_sessions/{chatId}/live    Logs: bigwin_web_logs/{chatId}/{runId}
-// Engine:   bigwin_web_engine/status
+// Live:     ck_web_sessions/{chatId}/live    Logs: ck_web_logs/{chatId}/{runId}
+// Engine:   ck_web_engine/status
 // SetUp (v1.4): Home tab → SetUp tab. SetUp Menu = SetUp • Automatic Bet
 //   (step-by-step, generator design) / Quick SetUp • Automatic Bet (code entry
 //   → validation → mini info page → Save). Validation + payload applier +
-//   ability list are ported 1:1 from bigwinmain.js Quick SetUp logic.
-// History:  User Memory — localStorage per memberId (bigwinWebSetups_{memberId}) on
+//   ability list are ported 1:1 from ckmain.js Quick SetUp logic.
+// History:  User Memory — localStorage per memberId (ckWebSetups_{memberId}) on
 //   THIS device only; other users/devices never see them (no Firebase write →
 //   no PERMISSION_DENIED). Game tabs (WinGo 30Sec/1Min/3Min/5Min/TRX 1Min) split
 //   the list per game. Opens from the History button beside the Menu button
@@ -2282,43 +2282,43 @@ function ensureFbAuth() {
 }
 try { ensureFbAuth(); } catch (e) {}   // warm-up during splash (parallel with the intro animation)
 
-// ---- Prediction channels (same keys as bigwinmain.js FIREBASE_CHANNELS) ----
+// ---- Prediction channels (same keys as ckmain.js FIREBASE_CHANNELS) ----
 const CHANNELS = [
-  { key: 'BIGWIN_WINGO_30', label: 'BigWin Wingo 30', game: 'wingo30' },
-  { key: 'BIGWIN_WINGO_30_S2', label: 'BigWin Wingo 30 - S2', game: 'wingo30' },
-  { key: 'BIGWIN_WINGO_1', label: 'BigWin Wingo 1', game: 'wingo1' },
-  { key: 'BIGWIN_WINGO_1_S2', label: 'BigWin Wingo 1 - S2', game: 'wingo1' },
+  { key: 'CK_WINGO_30', label: 'CK Wingo 30', game: 'wingo30' },
+  { key: 'CK_WINGO_30_S2', label: 'CK Wingo 30 - S2', game: 'wingo30' },
+  { key: 'CK_WINGO_1', label: 'CK Wingo 1', game: 'wingo1' },
+  { key: 'CK_WINGO_1_S2', label: 'CK Wingo 1 - S2', game: 'wingo1' },
   { key: 'GLOBAL_TRX', label: 'Global TRX', game: 'trx' },
   { key: 'GLOBAL_TRX_S2', label: 'Global TRX - S2', game: 'trx' },
-  { key: 'BIGWIN30MINI1_1_HTML', label: 'BigWin 30 Mini V 1.1', game: 'wingo30' },
-  { key: 'BIGWIN1MINI1_1_HTML', label: 'BigWin 1 Mini V 1.1', game: 'wingo1' },
+  { key: 'CK30MINI1_1_HTML', label: 'CK 30 Mini V 1.1', game: 'wingo30' },
+  { key: 'CK1MINI1_1_HTML', label: 'CK 1 Mini V 1.1', game: 'wingo1' },
   { key: 'GLOBAL_TRX1MINI1_1_HTML', label: 'Global TRX Mini V 1.1', game: 'trx' },
-  { key: 'BIGWIN30MINI1_2_HTML', label: 'BigWin 30 Mini V 1.2', game: 'wingo30' },
-  { key: 'BIGWIN1MINI1_2_HTML', label: 'BigWin 1 Mini V 1.2', game: 'wingo1' },
+  { key: 'CK30MINI1_2_HTML', label: 'CK 30 Mini V 1.2', game: 'wingo30' },
+  { key: 'CK1MINI1_2_HTML', label: 'CK 1 Mini V 1.2', game: 'wingo1' },
   { key: 'GLOBAL_TRX1MINI1_2_HTML', label: 'Global TRX Mini V 1.2', game: 'trx' },
-  { key: 'BIGWIN30MINI1_3_HTML', label: 'BigWin 30 Mini V 1.3', game: 'wingo30' },
-  { key: 'BIGWIN1MINI1_3_HTML', label: 'BigWin 1 Mini V 1.3', game: 'wingo1' },
+  { key: 'CK30MINI1_3_HTML', label: 'CK 30 Mini V 1.3', game: 'wingo30' },
+  { key: 'CK1MINI1_3_HTML', label: 'CK 1 Mini V 1.3', game: 'wingo1' },
   { key: 'GLOBAL_TRX1MINI1_3_HTML', label: 'Global TRX Mini V 1.3', game: 'trx' }
 ];
 const GAMES = [
-  { key: 'wingo30', icon: 'fa-bolt', en: 'BigWin WinGo 30 Sec', mm: 'BigWin WinGo 30 စက္ကန့်' },
-  { key: 'wingo1', icon: 'fa-clock', en: 'BigWin WinGo 1 Min', mm: 'BigWin WinGo 1 မိနစ်' },
+  { key: 'wingo30', icon: 'fa-bolt', en: 'CK WinGo 30 Sec', mm: 'CK WinGo 30 စက္ကန့်' },
+  { key: 'wingo1', icon: 'fa-clock', en: 'CK WinGo 1 Min', mm: 'CK WinGo 1 မိနစ်' },
   { key: 'trx', icon: 'fa-coins', en: 'Global TRX', mm: 'Global TRX' }
 ];
 
 // ---- i18n ----
-let currentLang = localStorage.getItem('bigwinLang') || 'en';
+let currentLang = localStorage.getItem('ckLang') || 'en';
 function t(mm, en) { return currentLang === 'mm' ? mm : en; }
 
 const I18N = {
   en: {
-    splash_sub: 'BigWin Betting Web',
-    login_subtitle: 'BigWin Betting Web — Sign in to continue.',
+    splash_sub: 'CK Betting Web',
+    login_subtitle: 'CK Betting Web — Sign in to continue.',
     phone_number: 'Phone Number', password: 'Password', member_id: 'Member ID',
     sign_in: 'Log In', signing_in: 'Signing in…', join_premium: 'Join Premium',
     no_member: 'Not a Premium Member yet?',
-    invalid_phone: 'Enter your BigWin phone number WITHOUT 95 (e.g. 1230000 — the web adds 95 automatically → 951230000).',
-    invalid_password: 'Enter your BigWin account password.',
+    invalid_phone: 'Enter your CK phone number WITHOUT 95 (e.g. 1230000 — the web adds 95 automatically → 951230000).',
+    invalid_password: 'Enter your CK account password.',
     invalid_member_id: 'Enter your Member ID.',
     member_id_unavailable: 'Member ID not available',
     remember: 'Remember',
@@ -2353,8 +2353,8 @@ const I18N = {
     theme_dark_set: 'Dark Mode enabled', theme_light_set: 'Light Mode enabled',
     open_menu: 'Menu',
     premium_locked_title: 'Premium Member No Active',
-    premium_locked_desc: 'Your BigWin UID is not registered as a Premium Member. Betting (Demo / Real) is locked until your UID is registered.',
-    home_title: 'Home', engine_card: 'BigWin Betting Engine', current_run: 'Current Run', open_live: 'Open Live View',
+    premium_locked_desc: 'Your CK UID is not registered as a Premium Member. Betting (Demo / Real) is locked until your UID is registered.',
+    home_title: 'Home', engine_card: 'CK Betting Engine', current_run: 'Current Run', open_live: 'Open Live View',
     quick_start: 'Quick Start', new_setup: 'New Betting Setup', new_setup_desc: 'Game → Amount → System → Ability → Start',
     view_logs: 'Betting Logs', view_logs_desc: 'Period, prediction, bet, win/lose history',
     setup_title: 'New Betting Setup', pick_game: 'Choose game to bet on', pick_amount: 'Bet amounts (progression levels)',
@@ -2373,7 +2373,7 @@ const I18N = {
     engine_state_on: 'Online', engine_state_off: 'Not reachable', last_heartbeat: 'Last heartbeat: ',
     error: 'Error: ', timeout_short: 'Timeout. Please try again.', no_internet: 'No internet connection.',
     login_success: 'Welcome!', wrong_pw_hint: 'Wrong phone / password?', max_levels: 'Max 5 levels.',
-    min_amount: 'Each level must be ≥ Ks 10.', pick_game_toast: 'Pick a game.', pick_system_toast: 'Pick a prediction system.',
+    min_amount: 'Each level must be ≥ Ks 100.', pick_game_toast: 'Pick a game.', pick_system_toast: 'Pick a prediction system.',
     nav_setup: 'SetUp',
     st_menu_title: 'SETUP',
     st_menu_manual: 'SetUp • Automatic Bet',
@@ -2400,9 +2400,9 @@ const I18N = {
     st_saved: 'Saved to History ✓', st_deleted: 'Deleted from History ✓',
     hist_title: 'History', hist_empty: 'No saved setups yet.',
     hist_delete_q: 'Delete this saved setup from History?',
-    st_q_format: 'Wrong code format — use BW-XXXX-XXXX-XXXX-XXXX.',
+    st_q_format: 'Wrong code format — use CK-XXXX-XXXX-XXXX-XXXX.',
     st_q_notfound: 'Code not found — check the code and try again.',
-    st_q_platform: 'This code is for another platform — not for BigWin.',
+    st_q_platform: 'This code is for another platform — not for CK.',
     st_q_revoked: 'This code has been revoked.',
     st_q_expired: 'This code expired on ', st_q_limit: 'This code reached its usage limit (',
     st_q_game: 'Game not supported by this code.', st_q_system: 'Betting system not available.',
@@ -2433,13 +2433,13 @@ const I18N = {
     ab_choose_title: 'Choose - {game} SetUp', ab_choose_add: 'Add SetUp'
   },
   mm: {
-    splash_sub: 'BigWin Betting Web',
-    login_subtitle: 'BigWin Betting Web — ဆက်လက်ရန် Login ဝင်ပါ။',
+    splash_sub: 'CK Betting Web',
+    login_subtitle: 'CK Betting Web — ဆက်လက်ရန် Login ဝင်ပါ။',
     phone_number: 'ဖုန်းနံပါတ်', password: 'စကားဝှက်', member_id: 'Member ID',
     sign_in: 'အကောင့်ဝင်ရန်', signing_in: 'ဝင်ရောက်နေသည်…', join_premium: 'Premium ဝင်မယ်',
     no_member: 'Premium Member မရှိသေးဘူးလား?',
     invalid_phone: 'ဖုန်းနံပါတ်ကို 95 မထည့်ပဲ ရိုက်ပါ (ဥပမာ 1230000 — web က 95 တိုးပြီး 951230000 နဲ့ Login လုပ်မယ်)။',
-    invalid_password: 'BigWin Account Password ထည့်ပါ။',
+    invalid_password: 'CK Account Password ထည့်ပါ။',
     invalid_member_id: 'Member ID ထည့်ပါ။',
     member_id_unavailable: 'Member ID မရှိသေးပါ',
     remember: 'မှတ်မိထားရန်',
@@ -2474,8 +2474,8 @@ const I18N = {
     theme_dark_set: 'အမှောင်ပုံစံ ပြောင်းပြီးပါပီ', theme_light_set: 'အလင်းပုံစံ ပြောင်းပြီးပါပီ',
     open_menu: 'မီနူး',
     premium_locked_title: 'Premium Member No Active ဖြစ်နေပါသည်',
-    premium_locked_desc: 'သင့် BigWin UID က Premium Member အဖြစ် မစစ်ထားပါ။ UID စစ်ပြီးသည်အထိ Betting (Demo / Real) ပိတ်ထားပါသည်။',
-    home_title: 'ပင်မစာမျက်နှာ', engine_card: 'BigWin Betting Engine', current_run: 'လက်ရှိ Run', open_live: 'Live ကြည့်မယ်',
+    premium_locked_desc: 'သင့် CK UID က Premium Member အဖြစ် မစစ်ထားပါ။ UID စစ်ပြီးသည်အထိ Betting (Demo / Real) ပိတ်ထားပါသည်။',
+    home_title: 'ပင်မစာမျက်နှာ', engine_card: 'CK Betting Engine', current_run: 'လက်ရှိ Run', open_live: 'Live ကြည့်မယ်',
     quick_start: 'အမြန်စတင်', new_setup: 'Betting Setup အသစ်', new_setup_desc: 'Game → ငွေ → System → Ability → Start',
     view_logs: 'Betting Logs', view_logs_desc: 'Period, Prediction, လောင်းငွေ, နိုင်/ရှုံး မှတ်တမ်း',
     setup_title: 'Betting Setup အသစ်', pick_game: 'လောင်းမယ့် Game ရွေးပါ', pick_amount: 'လောင်းငွေအဆင့်များ',
@@ -2494,7 +2494,7 @@ const I18N = {
     engine_state_on: 'အလုပ်လုပ်နေပါသည်', engine_state_off: 'အချက်အလက် မရှိပါ', last_heartbeat: 'နောက်ဆုံးတွေ့ဆုံ: ',
     error: 'Error: ', timeout_short: 'အချိန်ကုန်သွားပါသည်။ ပြန်စမ်းပါ။', no_internet: '📶 အင်တာနက်မရှိပါ။',
     login_success: 'ကြိုဆိုပါသည်!', wrong_pw_hint: 'ဖုန်းနံပါတ် / Password မှားနေနိုင်သည်။', max_levels: 'အဆင့် ၅ ဆင့် အများဆုံးပါ။',
-    min_amount: 'အဆင့်တစ်ခုချင်း အနည်းဆုံး Ks 10 ဖြစ်ရမယ်။', pick_game_toast: 'Game ရွေးပါ။', pick_system_toast: 'Prediction System ရွေးပါ။',
+    min_amount: 'အဆင့်တစ်ခုချင်း အနည်းဆုံး Ks 100 ဖြစ်ရမယ်။', pick_game_toast: 'Game ရွေးပါ။', pick_system_toast: 'Prediction System ရွေးပါ။',
     nav_setup: 'SetUp',
     st_menu_title: 'SETUP',
     st_menu_manual: 'SetUp • Automatic Bet',
@@ -2521,9 +2521,9 @@ const I18N = {
     st_saved: 'History ထဲမှာ Save ပြီးပါပီ ✓', st_deleted: 'History ကနေ ဖျက်ပြီးပါပီ ✓',
     hist_title: 'မှတ်တမ်း', hist_empty: 'Save ထားတဲ့ SetUp မရှိသေးပါ။',   /* Round-9 No-4 — History → မှတ်တမ်း */
     hist_delete_q: 'ဒီ SetUp ကို History ကနေ ဖျက်မလား?',
-    st_q_format: 'Code Format မှားနေပါသည် — BW-XXXX-XXXX-XXXX-XXXX ပုံစံနဲ့ ရိုက်ပါ။',
+    st_q_format: 'Code Format မှားနေပါသည် — CK-XXXX-XXXX-XXXX-XXXX ပုံစံနဲ့ ရိုက်ပါ။',
     st_q_notfound: 'Code မတွေ့ပါ — ပြန်စစ်ပြီး ထပ်စမ်းပါ။',
-    st_q_platform: 'ဒီ Code က တခြား Platform အတွက် ဖြစ်ပါသည် — BigWin အတွက် မဟုတ်ပါ။',
+    st_q_platform: 'ဒီ Code က တခြား Platform အတွက် ဖြစ်ပါသည် — CK အတွက် မဟုတ်ပါ။',
     st_q_revoked: 'ဒီ Code က Revoked ဖြစ်နေပါသည်။',
     st_q_expired: 'ဒီ Code က သက်တမ်းကုန်နေပါသည် (ကုန်ဆုံးရက်: ', st_q_limit: 'ဒီ Code က သတ်မှတ်အသုံးပြုမှု အကန့်အသတ် ပြည့်နေပါသည် (',
     st_q_game: 'ဒီ Code ထဲက Game ကို Support မလုပ်ပါ။', st_q_system: 'Betting System ကို မရနိုင်ပါ။',
@@ -2572,7 +2572,7 @@ function applyLang() {
   $('langMmBtn').classList.toggle('selected', currentLang === 'mm');
   $('langEnBtn').classList.toggle('selected', currentLang === 'en');
   document.body.classList.toggle('mm', currentLang === 'mm');
-  localStorage.setItem('bigwinLang', currentLang);
+  localStorage.setItem('ckLang', currentLang);
   // Round-8 — dynamic list တွေမှာ ဘာသာစာလုံးတွေ ပါနေလို့ ပြန်ဆွဲမယ် (hidden ဆို auto skip ဖြစ်မယ်)
   betHistCache = null;
   betRenderHistory();
@@ -2602,7 +2602,7 @@ function applyTheme(dark) {
     ml.setAttribute('data-i18n', key);
     ml.textContent = (I18N[currentLang] || I18N.mm)[key] || (dark ? 'Dark Mode' : 'Light Mode');
   }
-  localStorage.setItem('bigwinTheme', dark ? 'dark' : 'light');
+  localStorage.setItem('ckTheme', dark ? 'dark' : 'light');
 }
 function toggleTheme(dark) {
   document.body.classList.add('theme-anim');   // 0.3s ease transition on colors
@@ -2713,19 +2713,19 @@ window.addEventListener('resize', () => { clearTimeout(fitResizeT); fitResizeT =
 // ---- No-2 — Text Size — Settings ထဲက S/M/L ဖျောက်ပြီး — App တစ်ခုလုံး Small (14px) နဲ့ပဲ အမြဲတမ်း ----
 function applyFontScale() {
   document.documentElement.style.fontSize = '14px';
-  localStorage.setItem('bigwinFontSize', 's');
+  localStorage.setItem('ckFontSize', 's');
   fitSoon();
 }
 
 // =====================================================================
-// Login — Phone + Password + Member ID → bigwin_web_login job (BigWinBackend.js)
+// Login — Phone + Password + Member ID → ck_web_login job (CkBackend.js)
 // v1.21 — login guard:
 //   · lock the button BEFORE any await → fast double/triple tap sends ONE login only
 //   · cooldown + countdown after CK "Access too frequently" (saved on this device)
 //   · unanswered/timed-out job is removed → backend cannot finish a hidden extra login
 // =====================================================================
 let loginBusy = false, loginListener = null, loginReqId = null, loginTimeout = null, loginJobRef = null;
-const LOGIN_COOLDOWN_KEY = 'bigwinLoginCooldown';
+const LOGIN_COOLDOWN_KEY = 'ckLoginCooldown';
 let loginCooldownTimer = null;
 
 function setLoginStatus(msg) { const el = $('loginStatus'); if (!msg) { el.classList.remove('show'); el.textContent = ''; } else { el.textContent = msg; el.classList.add('show'); } }
@@ -2765,8 +2765,8 @@ function startLoginCooldownUi(seconds, persistKey) {
       return;
     }
     el.textContent = t(
-      'BigWin က "Access too frequently" ပြန်ပါတယ် — ခဏစောင့်ပါ။ ' + left + ' စက္ကန့်နောက် ပြန်စမ်းနိုင်ပါမယ်။',
-      'BigWin replied "Access too frequently" — please wait. You can try again in ' + left + ' seconds.');
+      'CK က "Access too frequently" ပြန်ပါတယ် — ခဏစောင့်ပါ။ ' + left + ' စက္ကန့်နောက် ပြန်စမ်းနိုင်ပါမယ်။',
+      'CK replied "Access too frequently" — please wait. You can try again in ' + left + ' seconds.');
     el.classList.add('show');
     btn.disabled = true;
     btn.textContent = t('စောင့်ဆိုင်းနေသည်… (' + left + 's)', 'Please wait… (' + left + 's)');
@@ -2784,7 +2784,7 @@ function resetLoginBtn() {
   b.textContent = I18N[currentLang].sign_in;
 }
 function cleanupLoginListener() {
-  if (loginListener && loginReqId) { try { db.ref('bigwin_web_login/' + loginReqId).off('value', loginListener); } catch (e) {} }
+  if (loginListener && loginReqId) { try { db.ref('ck_web_login/' + loginReqId).off('value', loginListener); } catch (e) {} }
   loginListener = null;
   if (loginTimeout) { clearTimeout(loginTimeout); loginTimeout = null; }
 }
@@ -2793,7 +2793,7 @@ function cancelLoginJob() {
   const r = loginJobRef, id = loginReqId;
   cleanupLoginListener();
   loginJobRef = null;
-  try { if (r) r.remove(); else if (id) db.ref('bigwin_web_login/' + id).remove(); } catch (e) {}
+  try { if (r) r.remove(); else if (id) db.ref('ck_web_login/' + id).remove(); } catch (e) {}
 }
 
 async function doLogin() {
@@ -2828,13 +2828,13 @@ async function doLogin() {
 
   // v1.22 — B-3.3 — chatId/runId = Date.now() အခြေခံ — tab နှစ်ခု တစ်ပြိုင်နက် တိုက်ဆိုင်နိုင်သည် —
   //   random suffix ထည့် (collision လုံးဝမဖြစ်ရအောင်)
-  const chatId = 'bww' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-  loginReqId = 'bigwinweb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
-  const ref = db.ref('bigwin_web_login/' + loginReqId);
+  const chatId = 'ckw' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  loginReqId = 'ckweb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+  const ref = db.ref('ck_web_login/' + loginReqId);
   loginJobRef = ref;
   try {
     await ref.set({
-      source: 'bigwinweb', status: 'pending', chatId,
+      source: 'ckweb', status: 'pending', chatId,
       credentials: { phoneNumber: ckPhone, password, memberId, noMember },
       ts: Date.now()
     });
@@ -2854,8 +2854,8 @@ async function doLogin() {
         // Remember — user ရိုက်တဲ့ အတိုင်း (95 မပါ) သိမ်းမယ် — prefill မှာလည်း အဲဒီအတိုင်း ပြမယ် (95 က login မှာ အလိုအလျောက် တိုးမယ်)
         try {
           // v1.22 — B-3.2 — password obfuscated သိမ်း (plaintext localStorage မရှိရအောင်)
-          if ($('rememberChk').checked) localStorage.setItem('bigwinRemember', JSON.stringify({ phone: digits, password: obfStr(password), memberId, noMember }));
-          else localStorage.removeItem('bigwinRemember');
+          if ($('rememberChk').checked) localStorage.setItem('ckRemember', JSON.stringify({ phone: digits, password: obfStr(password), memberId, noMember }));
+          else localStorage.removeItem('ckRemember');
         } catch (e) {}
         onLoginSuccess(chatId, account);
       } else if (data.status === 'error') {
@@ -2891,20 +2891,12 @@ async function doLogin() {
     cancelLoginJob();
     setLoginStatus('');
     resetLoginBtn();
-    const em = String((e && e.message) || 'unknown');
-    if (/PERMISSION_DENIED|permission_denied/i.test(em)) {
-      // v1.31 — Firebase RTDB rules က bigwin_web_login / bigwin_web_sessions ကို မခွင့်ပြုသေးရင် ဒီ error လာတယ်
-      showError('phoneError', t(
-        'Firebase ခွင့်ပြုချက် မရှိပါ — Firebase Console မှာ bigwin_web_login / bigwin_web_sessions rule ထည့်ပါ။',
-        'Firebase permission denied — add the bigwin_web_* rules in Firebase Console.'));
-    } else {
-      showError('phoneError', I18N[currentLang].error + em);
-    }
+    showError('phoneError', I18N[currentLang].error + (e.message || 'unknown'));
   }
 }
 
 // =====================================================================
-// Session — bigwin_web_sessions/{chatId}/auth (web) + /account (engine)
+// Session — ck_web_sessions/{chatId}/auth (web) + /account (engine)
 // =====================================================================
 let userData = null;
 let sessionRef = null, sessionHandler = null, lastSeenInterval = null;
@@ -2921,7 +2913,7 @@ function genToken() {
 // v1.22 — B-3.2 — localStorage ထဲ password plaintext အနေနဲ့ မရှိရအောင် — XOR + base64
 //   obfuscation ('obf1:' prefix) · device မှာ တိုက်ရိုက်ဖတ်ရင် စာပြန်မမြင်ရအောင်
 //   (memory ထဲက running state / RTDB job ကတော့ အရင်အတိုင်း — feature အတွက် လိုအပ်)
-function _obfKey() { return 'bww' + String(navigator.userAgent || 'bww').length + '::obf'; }
+function _obfKey() { return 'ckw' + String(navigator.userAgent || 'ckw').length + '::obf'; }
 function obfStr(s) {
   try {
     const str = String(s || '');
@@ -2958,8 +2950,8 @@ function onLoginSuccess(chatId, account) {
   const device = (navigator.userAgent || '').slice(0, 60);
   userData = { chatId, sessionToken, account, loginTime: Date.now() };
   // v1.22 — B-3.2 — localStorage ထဲ password obfuscated — memory မှာ plaintext (display အတွက်)
-  localStorage.setItem('bigwinWebUserData', JSON.stringify(obfUserData(userData)));
-  db.ref('bigwin_web_sessions/' + chatId + '/auth').set({
+  localStorage.setItem('ckWebUserData', JSON.stringify(obfUserData(userData)));
+  db.ref('ck_web_sessions/' + chatId + '/auth').set({
     sessionToken, device, app: 'ckmain', loginAt: Date.now(), lastSeenAt: Date.now()
   }).catch(e => console.warn('auth write failed', e));
   setLoginStatus('');
@@ -2989,30 +2981,30 @@ function enterApp() {
 }
 
 async function verifySavedSession() {
-  const saved = localStorage.getItem('bigwinWebUserData');
+  const saved = localStorage.getItem('ckWebUserData');
   if (!saved) return false;
   await ensureFbAuth();   // v1.20 — Firebase bridge
   try {
     const u = JSON.parse(saved);
     if (!u.chatId || !u.sessionToken) return false;
     // v1.20.1 — fix — one read for auth + account (was 2 reads → splash load time)
-    const snap = await db.ref('bigwin_web_sessions/' + u.chatId).get();
+    const snap = await db.ref('ck_web_sessions/' + u.chatId).get();
     const node = snap.val() || {};
     const s = node.auth;
-    if (!s || s.sessionToken !== u.sessionToken) { localStorage.removeItem('bigwinWebUserData'); return false; }
+    if (!s || s.sessionToken !== u.sessionToken) { localStorage.removeItem('ckWebUserData'); return false; }
     // refresh account from the engine's account node (keep the local password)
     const fresh = node.account;
     const account = Object.assign({}, u.account || {}, fresh || {});
     if (!account.password) account.password = deobfStr((u.account && u.account.password) || '');   // v1.22 — B-3.2 — obfuscated restore
     userData = { chatId: u.chatId, sessionToken: u.sessionToken, account, loginTime: u.loginTime || Date.now() };
-    localStorage.setItem('bigwinWebUserData', JSON.stringify(obfUserData(userData)));   // v1.22 — B-3.2
+    localStorage.setItem('ckWebUserData', JSON.stringify(obfUserData(userData)));   // v1.22 — B-3.2
     return true;
   } catch (e) { return false; }
 }
 
 function startSessionListener(chatId) {
   stopSessionListener();
-  sessionRef = db.ref('bigwin_web_sessions/' + chatId + '/auth');
+  sessionRef = db.ref('ck_web_sessions/' + chatId + '/auth');
   sessionHandler = sessionRef.on('value', snap => {
     if (!snap.val() && userData) forceLogout(t('Session ပိတ်သွားသဖြင့် Logout ဖြစ်သွားပါသည်။', I18N.en.logged_out_other));
   });
@@ -3025,7 +3017,7 @@ function startLastSeen() {
   if (lastSeenInterval) clearInterval(lastSeenInterval);
   lastSeenInterval = setInterval(() => {
     if (!userData) return;
-    try { db.ref('bigwin_web_sessions/' + userData.chatId + '/auth/lastSeenAt').set(Date.now()); } catch (e) {}
+    try { db.ref('ck_web_sessions/' + userData.chatId + '/auth/lastSeenAt').set(Date.now()); } catch (e) {}
   }, 30000);
 }
 async function doLogout() {
@@ -3049,7 +3041,7 @@ function onConfirmModalYes() {
   if (action) action();
 }
 async function doLogoutConfirmed() {
-  try { if (userData) await db.ref('bigwin_web_sessions/' + userData.chatId).remove(); } catch (e) {}
+  try { if (userData) await db.ref('ck_web_sessions/' + userData.chatId).remove(); } catch (e) {}
   forceLogout(null, true);
   showToast(I18N[currentLang].logout_done, 'success');
 }
@@ -3065,8 +3057,8 @@ function forceLogout(msg, skipDb) {
   detachPredLatest();
   pageScrollLockReset();   // v1.22 — B-2.6 — logout မှာ scroll-lock force-release
   if (lastSeenInterval) clearInterval(lastSeenInterval);
-  if (!skipDb && userData) { try { db.ref('bigwin_web_sessions/' + userData.chatId).remove(); } catch (e) {} }
-  localStorage.removeItem('bigwinWebUserData');
+  if (!skipDb && userData) { try { db.ref('ck_web_sessions/' + userData.chatId).remove(); } catch (e) {} }
+  localStorage.removeItem('ckWebUserData');
   userData = null; liveState = null; currentRunId = null;
   closeDrawer(); closeSettings(); closeConfirm(); closeHistDrawer(); closeRename(); suPopClose();
   resetLoginBtn();   // No-11 — Login button + loginBusy flag ပြန်အသုံးပြုနိုင်အောင် ချိန်ညှိ
@@ -3086,11 +3078,11 @@ function forceLogout(msg, skipDb) {
   }
 }
 // =====================================================================
-// Engine status heartbeat (BigWinBackend.js writes bigwin_web_engine/status)
+// Engine status heartbeat (CkBackend.js writes ck_web_engine/status)
 // =====================================================================
 function startEngineStatus() {
   if (engineStatusRef) return;
-  engineStatusRef = db.ref('bigwin_web_engine/status');
+  engineStatusRef = db.ref('ck_web_engine/status');
   engineStatusHandler = engineStatusRef.on('value', snap => {
     const v = snap.val();
     const online = v && v.online === true && (Date.now() - (v.ts || 0) < 45000);
@@ -3106,14 +3098,14 @@ function stopEngineStatus() {
 }
 
 // =====================================================================
-// Live state + logs (bigwin_web_sessions / bigwin_web_logs)
+// Live state + logs (ck_web_sessions / ck_web_logs)
 // =====================================================================
 let liveState = null;
 let abInsuffKey = null;   // Insufficient balance toast — တစ် run ကို တစ်ခါပဲ ပြ
 let currentRunId = null;
 let logsCache = {};
 let logFilter = 'all';
-let savedRunIds = JSON.parse(localStorage.getItem('bigwinRunIds') || '[]');
+let savedRunIds = JSON.parse(localStorage.getItem('ckRunIds') || '[]');
 
 // v1.15 — No-5 — Live state handler — Firebase listener (Demo) + HTTP API polling (Real) နှစ်ခုလုံး
 //   တစ်နေရာတည်းမှာ ခေါ်မယ် — updateRunningUI ဖျက်ပြီးသား (No-4) — Auto Betting Page sync နဲ့ပဲ ပြမယ်
@@ -3145,14 +3137,14 @@ function applyLiveState(ls) {
 
 function watchLive() {
   if (!userData || liveRef) return;
-  liveRef = db.ref('bigwin_web_sessions/' + userData.chatId + '/live');
+  liveRef = db.ref('ck_web_sessions/' + userData.chatId + '/live');
   liveHandler = liveRef.on('value', snap => applyLiveState(snap.val()));
   watchMessages();   // v1.24 — No-3 — Owner Panel messages listener (ခေါင်းလောင်း)
 }
 function stopLive() { if (liveRef && liveHandler) { try { liveRef.off('value', liveHandler); } catch (e) {} } liveRef = null; liveHandler = null; }
 
 // v1.20 — Firebase bridge — Real run uses the same Firebase live/logs listeners as Demo
-//   (the backend writes bigwin_web_sessions/{chatId}/live + bigwin_web_logs/{chatId}/{runId} for every run).
+//   (the backend writes ck_web_sessions/{chatId}/live + ck_web_logs/{chatId}/{runId} for every run).
 //   The old HTTP polling intervals are kept as harmless no-ops for the logout cleanup calls.
 let realPollIv = null, realLogsIv = null;
 function startRealStatePoll() { /* v1.20 — not used */ }
@@ -3163,7 +3155,7 @@ function stopRealLogs() { if (realLogsIv) { clearInterval(realLogsIv); realLogsI
 function attachLogs(runId) {
   stopLogs();
   if (!userData || !runId) return;
-  logsRef = db.ref('bigwin_web_logs/' + userData.chatId + '/' + runId).limitToLast(150);
+  logsRef = db.ref('ck_web_logs/' + userData.chatId + '/' + runId).limitToLast(150);
   logsHandler = logsRef.on('value', snap => {
     logsCache[runId] = snap.val() || {};
     renderLogs();
@@ -3174,7 +3166,7 @@ function stopLogs() { if (logsRef && logsHandler) { try { logsRef.off('value', l
 
 function rememberRun(runId) {
   savedRunIds = [runId].concat(savedRunIds.filter(r => r !== runId)).slice(0, 5);
-  localStorage.setItem('bigwinRunIds', JSON.stringify(savedRunIds));
+  localStorage.setItem('ckRunIds', JSON.stringify(savedRunIds));
 }
 function sortLogEntries(entries) {
   return Object.entries(entries || {}).map(([id, e]) => Object.assign({ id }, e)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
@@ -3182,20 +3174,20 @@ function sortLogEntries(entries) {
 
 // =====================================================================
 // v1.24 — No-3 — Owner Panel messages — ခေါင်းလောင်း (SuperSel Earing bar ညာဘက်အခြမ်း) —
-//   Owner-Panel.html က Send Message လုပ်ရင် backend က bigwin_web_sessions/{chatId}/messages ထဲ ရေးမယ် —
+//   Owner-Panel.html က Send Message လုပ်ရင် backend က ck_web_sessions/{chatId}/messages ထဲ ရေးမယ် —
 //   စာအသစ်ဝင်ရင် ခေါင်းလောင်းပေါ်မှာ အနီရောင်အစက် · နှိပ်ရင် စာရင်းဝင်ကြည့်လို့ရမယ်
 // =====================================================================
 let msgRef = null, msgHandler = null, msgCache = [], bellOpen = false;
 function watchMessages() {
   if (!userData || msgRef) return;
-  msgRef = db.ref('bigwin_web_sessions/' + userData.chatId + '/messages').limitToLast(30);
+  msgRef = db.ref('ck_web_sessions/' + userData.chatId + '/messages').limitToLast(30);
   msgHandler = msgRef.on('value', snap => {
     const val = snap.val() || {};
     msgCache = Object.keys(val).map(k => Object.assign({ id: k }, val[k])).sort((a, b) => (a.ts || 0) - (b.ts || 0));
     bellRefresh();
     // unread စာအသစ် — toast တစ်ခြား (bell panel မဖွင့်ရသေးရင်ပဲ)
     const lastTs = msgCache.length ? (msgCache[msgCache.length - 1].ts || 0) : 0;
-    const readTs = Number(localStorage.getItem('bigwinMsgRead_' + userData.chatId)) || 0;
+    const readTs = Number(localStorage.getItem('ckMsgRead_' + userData.chatId)) || 0;
     if (lastTs > readTs && !bellOpen) showToast('🔔 ' + t('Owner Panel က စာအသစ်ပို့ထားတယ် — ခေါင်းလောင်းနှိပ်ကြည့်ပါ', 'New message from the Owner Panel — tap the bell'), 'warning');
   });
 }
@@ -3206,7 +3198,7 @@ function stopMessages() {
 }
 function bellUnreadCount() {
   if (!userData) return 0;
-  const readTs = Number(localStorage.getItem('bigwinMsgRead_' + userData.chatId)) || 0;
+  const readTs = Number(localStorage.getItem('ckMsgRead_' + userData.chatId)) || 0;
   return msgCache.filter(m => (m.ts || 0) > readTs).length;
 }
 function bellRefresh() {
@@ -3222,14 +3214,14 @@ function bellToggle(ev) {
   if (ev) ev.stopPropagation();
   if (bellOpen) { bellClose(); return; }
   bellOpen = true;
-  if (userData) localStorage.setItem('bigwinMsgRead_' + userData.chatId, String(Date.now()));   // ဖွင့်လိုက်တာနဲ့ ဖတ်ပြီးမှတ်
+  if (userData) localStorage.setItem('ckMsgRead_' + userData.chatId, String(Date.now()));   // ဖွင့်လိုက်တာနဲ့ ဖတ်ပြီးမှတ်
   bellRefresh();
   const p = $('bellPanel'); if (p) p.classList.add('show');
 }
 function bellClose() {
   bellOpen = false;
   const p = $('bellPanel'); if (p) p.classList.remove('show');
-  if (userData) localStorage.setItem('bigwinMsgRead_' + userData.chatId, String(Date.now()));
+  if (userData) localStorage.setItem('ckMsgRead_' + userData.chatId, String(Date.now()));
   const dot = $('bellDot'); if (dot) dot.classList.remove('show');
 }
 document.addEventListener('click', e => { if (bellOpen && !e.target.closest('#bellPanel') && !e.target.closest('#bellBtn')) bellClose(); });
@@ -3259,7 +3251,7 @@ async function renderAblList() {
     ablLoading[rid] = true;
     try {
       if (rid === currentRunId && logsCache[rid]) { ablCache[rid] = logsCache[rid]; return; }
-      const snap = await db.ref('bigwin_web_logs/' + userData.chatId + '/' + rid).limitToLast(400).once('value');
+      const snap = await db.ref('ck_web_logs/' + userData.chatId + '/' + rid).limitToLast(400).once('value');
       ablCache[rid] = snap.val() || {};
     } catch (e) { ablCache[rid] = {}; }
     finally { delete ablLoading[rid]; }
@@ -3436,8 +3428,8 @@ async function sendCommand(action, extra) {
   // v1.15 — Engine v1.9+ က command queue (commands/{reqId}) ကိုပဲ ကြည့်တာ — legacy /command node မှာပါ
   //   တပါတည်း ရေးမယ် (engine အဟောင်းနဲ့လည်း compatible) — Demo START/STOP/REFRESH_BALANCE/MANUAL_BET
   //   command တွေ အားလုံး ရောက်မယ် (အရင်ဆို Demo START ပျောက်နေတာ ရှိနိုင်တယ်)
-  await db.ref('bigwin_web_sessions/' + userData.chatId + '/commands/' + cmd.reqId).set(cmd).catch(e => console.warn('cmd queue write failed', e));
-  await db.ref('bigwin_web_sessions/' + userData.chatId + '/command').set(cmd);
+  await db.ref('ck_web_sessions/' + userData.chatId + '/commands/' + cmd.reqId).set(cmd).catch(e => console.warn('cmd queue write failed', e));
+  await db.ref('ck_web_sessions/' + userData.chatId + '/command').set(cmd);
   return cmd;
 }
 
@@ -3460,11 +3452,11 @@ function guardPremium() {
 // Betting/Auto switch (slide animation) · Auto Lucky Card (Period/Time + Ability chips live) ·
 // Select Option → Choose overlay (History ထဲက Save ထားတဲ့ SetUp + View icon) ·
 // Hold + swipe right start (iPhone call answer style) · Stop Request — ပွဲပြီးမှ လုံးဝရပ်မယ် ·
-// Tabs — Betting History / Statistics & History (bigwinmain.js bot format အတိအကျ) / Logs (Terminal)
-// Data — START/STOP → bigwin_web_sessions/{chatId}/command · Live → /live · Logs → bigwin_web_logs/{chatId}/{runId}
+// Tabs — Betting History / Statistics & History (ckmain.js bot format အတိအကျ) / Logs (Terminal)
+// Data — START/STOP → ck_web_sessions/{chatId}/command · Live → /live · Logs → ck_web_logs/{chatId}/{runId}
 // =====================================================================
 let abMode = 'betting';            // betting | auto
-let abSelId = null;                // ရွေးထားတဲ့ SetUp id (setupsCache — bigwinWebSetups_{memberId})
+let abSelId = null;                // ရွေးထားတဲ့ SetUp id (setupsCache — ckWebSetups_{memberId})
 let abTab = 'bh';                  // bh | st | lg
 let abSlideLock = false;           // Hold-swipe double trigger guard
 let abPendingStart = null;         // 'demo'|'real' — live အတည်ဖြစ်စဉ် စောင့်
@@ -3915,7 +3907,7 @@ function abBuildConfig(e, kind) {
     return null;
   }
   const game = e.game || abGameName();
-  const unit = 10;
+  const unit = game.indexOf('TRX') === 0 ? 100 : 10;
   const ru = v => Math.max(unit, Math.round(Number(v) / unit) * unit);
   let amounts = [];
   const ba = e.betAmount || {};
@@ -3991,7 +3983,7 @@ async function abStartRun(kind) {
   try {
     abPendingStart = kind;
     const runId = 'run_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);   // v1.22 — B-3.3 — collision-safe
-    // v1.15 — No-5 — Real Auto Betting = Engine HTTP API (bigwinmain.js flow — Request/Payload/Response အပြည်အစပ်) ·
+    // v1.15 — No-5 — Real Auto Betting = Engine HTTP API (ckmain.js flow — Request/Payload/Response အပြည်အစပ်) ·
     //   Demo = Firebase command flow အတိအကျ (မပြောင်းဘူး)
     if (cfg.wallet === 'real') {
       const r = await fbRpc('/run/start', { runId, config: cfg }, 20000);   // v1.20 — Firebase bridge
@@ -4229,7 +4221,7 @@ function abInit() {
 // =====================================================================
 // Betting Page — Results History
 // Data — Firebase ck30-35e97 (CkMain ကိုယ်ပိုင် chackchack နဲ့ မတူဘူး — ဒုတိယ connection)
-//   WinGo 30S → bigwin/default · WinGo 1Min → bigwinwingo1/default · Trx 1Min → globaltrx/default
+//   WinGo 30S → ckwingo30/default · WinGo 1Min → ckwingo1/default · Trx 1Min → globaltrx/default
 // =====================================================================
 const ckSetup = {
   game: 'wingo30', channelKey: null, amounts: [100], progression: true,
@@ -4343,8 +4335,8 @@ function betRenderChats(force) {
 
 const BET_RESULTS_URL = 'https://ck30-35e97-default-rtdb.europe-west1.firebasedatabase.app';
 const BET_GAMES = [
-  { key: 'w30', path: 'bigwin/default', type: 'wingo' },
-  { key: 'w1',  path: 'bigwinwingo1/default',  type: 'wingo' },
+  { key: 'w30', path: 'ckwingo30/default', type: 'wingo' },
+  { key: 'w1',  path: 'ckwingo1/default',  type: 'wingo' },
   { key: 'trx', path: 'globaltrx/default', type: 'trx' }
 ];
 let betGame = 'w30';
@@ -4402,10 +4394,10 @@ async function engineApiPing() {
 // v1.20 — Firebase bridge — Real Betting / Real Auto RPC
 //   HTTP /api/ck/* အစား Firebase RTDB request/result node ကို သုံးမယ် —
 //   ဘယ် Device ကနေဖွင့်ဖွင့် (file:// ပါ) Backend ရှိတဲ့ Device နဲ့ Firebase ကတဆင့် ချိတ်ဆက်မယ်။
-//   Request: bigwin_web_rpc/{chatId}/{reqId} · Result: bigwin_web_rpc_res/{chatId}/{reqId}
+//   Request: ck_web_rpc/{chatId}/{reqId} · Result: ck_web_rpc_res/{chatId}/{reqId}
 // =====================================================================
-const FB_RPC_ROOT = 'bigwin_web_rpc';
-const FB_RPC_RES_ROOT = 'bigwin_web_rpc_res';
+const FB_RPC_ROOT = 'ck_web_rpc';
+const FB_RPC_RES_ROOT = 'ck_web_rpc_res';
 // v1.22 — B-2.5 — page close/refresh ဖြစ်ရင် မပြီးသေးတဲ့ RPC request nodes သန့်ရှင်း —
 //   fbRpc finish() cleanup က ပိတ်သွားတဲ့ page မှာ လုပ်မရဘူး — orphan nodes စုဆည်းတာ မဖြစ်ရအောင်
 //   (backend ကလည်း process ပြီးတာနဲ့ delete လုပ်ပြီး — နှစ်ဘက် စောင့်ရှောက်)
@@ -4416,10 +4408,10 @@ window.addEventListener('pagehide', () => {
   } catch (e) {}
 });
 function fbRpcErrMsg(kind) {
-  if (kind === 'timeout') return t('BigWinBackend.js တုံ့ပြန်မှု စောင့်ချိန်ကုန်သွားပါပြီ — BigWinBackend.js လည်ပတ်နေလား စစ်ပါ', 'Backend not responding — check that BigWinBackend.js is running');
+  if (kind === 'timeout') return t('CkBackend.js တုံ့ပြန်မှု စောင့်ချိန်ကုန်သွားပါပြီ — CkBackend.js လည်ပတ်နေလား စစ်ပါ', 'Backend not responding — check that CkBackend.js is running');
   if (kind === 'auth') return t('Firebase Auth မရပါ — Internet စစ်ပါ / Firebase Console မှာ Anonymous sign-in ဖွင့်ထားပါ', 'Firebase Auth failed — check internet or enable Anonymous sign-in in Firebase Console');
-  if (kind === 'http') return t('Backend တုံ့ပြန်ချက် မှားနေပါတယ် — BigWinBackend.js version စစ်ပါ', 'Backend bad response — check the BigWinBackend.js version');
-  return t('Backend နဲ့ ဆက်သွယ်မရပါဘူး — Firebase / BigWinBackend.js လည်ပတ်နေလား စစ်ပါ', 'Backend unreachable — check Firebase connection and that BigWinBackend.js is running');
+  if (kind === 'http') return t('Backend တုံ့ပြန်ချက် မှားနေပါတယ် — CkBackend.js version စစ်ပါ', 'Backend bad response — check the CkBackend.js version');
+  return t('Backend နဲ့ ဆက်သွယ်မရပါဘူး — Firebase / CkBackend.js လည်ပတ်နေလား စစ်ပါ', 'Backend unreachable — check Firebase connection and that CkBackend.js is running');
 }
 async function fbRpc(path, body, timeoutMs) {
   if (!userData || !userData.chatId) throw new Error(fbRpcErrMsg('network'));
@@ -4473,7 +4465,7 @@ function betResultsInit() {
   if (betResultsDB) return true;
   try {
     let app;
-    try { app = firebase.app('bigwinResults'); } catch (e) { app = firebase.initializeApp({ databaseURL: BET_RESULTS_URL }, 'bigwinResults'); }
+    try { app = firebase.app('ckResults'); } catch (e) { app = firebase.initializeApp({ databaseURL: BET_RESULTS_URL }, 'ckResults'); }
     betResultsDB = app.database();
     return true;
   } catch (error) {
@@ -5080,14 +5072,14 @@ const DEMO_MIN = 10000;                         // ၁ သောင်း
 const DEMO_MAX = 9000000;                       // သိန်း ၉၀
 const DEMO_DEFAULT = 100000;                    // ပထမဆုံး အသုံးပြုတဲ့ တန်ဖိုး
 let demoCoolIv = null;                          // "5H" စာတန်း နာရီပြောင်းတာနဲ့ update ဖြစ်အောင်
-// Round-8 No-1 — Bug fix: အရင်က chatId (login တိုင်း အသစ် ပြန်ဖန်တီး: 'bww'+time+random) နဲ့ ချိတ်ထားလို့
+// Round-8 No-1 — Bug fix: အရင်က chatId (login တိုင်း အသစ် ပြန်ဖန်တီး: 'ckw'+time+random) နဲ့ ချိတ်ထားလို့
 // Logout → Login ပြန်ဝင်ရင် key ပြောင်းသွားတာနဲ့ 5H cooldown ပျောက်ပြီး Edit ပြန်လုပ်လို့ရနေတယ်။
 // အခုက Member ID (login တိုင်း user ရိုက်တဲ့ တည်ငြိမ်တဲ့ ID) နဲ့ ချိတ်မယ် —
 // တူတဲ့ Account ပြန်ဝင်ရင် 5H ဆက်စောင့်မယ် · မတူတဲ့ Account ဆိုရင် ကိုယ်ပိုင် Demo Balance (default) နဲ့ Edit လုပ်လို့ရမယ်။
 function demoKey() {
   const a = (userData && userData.account) || {};
   const id = a.memberId || a.uid || a.phone || a.username || 'anon';
-  return 'bigwinDemoBal_' + String(id);
+  return 'ckDemoBal_' + String(id);
 }
 function demoData() {
   try {
@@ -5172,7 +5164,7 @@ function demoEditConfirm() {
 //     Quantity (− 1 + နဲ့ ×1 ×5 ×10 ×20 ×50 ×100) + Demo/Real + Lock + Cancel / Total amount button (3image design)
 // • Total amount = Balance chip × Quantity — နှိပ်ရင် Bet ထည့်မယ်
 // • Demo wallet — Demo Balance ကနေ ဖြတ် · နိုင်ရင် amount × 1.96 ပြန်ပေါင်း (4image: K100 → +K196.00)
-// • Real wallet — Engine command (MANUAL_BET) ကနေ CK platform မှာ အစစ် လောင်းမယ် (bigwinmain.js apiPlaceBet flow) —
+// • Real wallet — Engine command (MANUAL_BET) ကနေ CK platform မှာ အစစ် လောင်းမယ် (ckmain.js apiPlaceBet flow) —
 //   platform က ငွေ ဖြတ်/ပြန်တာ ကိုယ်ပိုင် balance မှာ မြင်ရမယ် (engine က refreshBalance လုပ်ပေးမယ်)
 // • Lock ✓ — Demo/Real ပြောင်းလို့ မရတော့ဘူး · Lock အခြေအနေက User Memory (localStorage) — Login/Logout မထိခံရဘူး
 // • Bet History — badge + Period + အချိန် + Succeed/Fail/Unpaid + ပမာဏ (4image design) — Member ID နဲ့ သိမ်းမယ်
@@ -5186,8 +5178,8 @@ const BS_GAME_META = {
 let bsState = { open: false, type: 'big', bal: 10, qty: 1, wallet: 'demo', balByGame: {} };   // v1.15 — No-9 — Game အလိုက် default (WinGo K10 · Trx K100) မှတ်မယ်
 let betHistCache = null;   // null = localStorage ကနေ ပြန်ဖတ်ရမယ်
 function stableMemberId() { const a = (userData && userData.account) || {}; return String(a.memberId || a.uid || a.phone || a.username || 'anon'); }
-function betHistKey() { return 'bigwinBetHistory_' + stableMemberId(); }
-function betLockKey() { return 'bigwinBetLock_' + stableMemberId(); }
+function betHistKey() { return 'ckBetHistory_' + stableMemberId(); }
+function betLockKey() { return 'ckBetLock_' + stableMemberId(); }
 function betHistLoad() {
   if (betHistCache) return betHistCache;
   try { const v = JSON.parse(localStorage.getItem(betHistKey()) || '[]'); if (Array.isArray(v)) { betHistCache = v; return v; } } catch (e) {}
@@ -5211,9 +5203,9 @@ function bsOpen(type) {
   bsState.wallet = lock.wallet || 'demo';   // Lock ဖြစ်နေရင် အရင် ရွေးခဲ့တဲ့ wallet ပဲ ဆက်သုံးရမယ်
   // v1.15 — No-9 — စတင်တန်ဖိုး Game အလိုက် — WinGo (30s/1Min) = K10 · Trx = K100 ·
   //   Game တစ်ခုချင်းစီရဲ့ နောက်ဆုံး ရွေးချယ်မှု မှတ်ထားပြီး ပြန်ဖွင့်တိုင်း အဲဒီတန်ဖိုး ပြန်ပြမယ်
-  bsState.bal = bsState.balByGame[betGame] || 10;
+  bsState.bal = bsState.balByGame[betGame] || ((betGame === 'trx') ? 100 : 10);
   // v1.22 — B-1.5 — TRX balance value = K100 multiples ပဲ (unit 100 — backend reject မဖြစ်ရအောင်)
-  if (betGame === 'trx' && (bsState.bal < 10 || bsState.bal % 10 !== 0)) bsState.bal = 10;
+  if (betGame === 'trx' && (bsState.bal < 100 || bsState.bal % 100 !== 0)) bsState.bal = 100;
   const chk = $('bsLockChk'); if (chk) chk.checked = lock.locked;
   bsSync();
   $('bsOverlay').classList.add('show');
@@ -5235,7 +5227,7 @@ function bsSync() {
   const sh = $('bsSheet'); if (sh) sh.classList.toggle('type-small', bsState.type === 'small');   // Round-10 No-4 — SMALL ဖြစ်ရင် selected အရောင်တွေ အပြာပြောင်းမယ်
   // v1.15 — No-9 — Trx မှာ "10" chip ဖျောက် — platform unit = K100 (TRX bets တွေ K100 မှန်းချင်းပဲ ရမယ်)
   const chip10 = document.querySelector('#bsChips .bs-chip');
-  if (chip10 && chip10.textContent === '10') chip10.style.display = '';
+  if (chip10 && chip10.textContent === '10') chip10.style.display = (betGame === 'trx') ? 'none' : '';
   // v1.22 — B-1.5 — ဖျောက်ထားတဲ့ chip ("10" @ TRX) မှာ selected class ကပ်နေမိမှု မဖြစ်ရအောင် —
   //   hidden chip ကို selected toggle ထဲက ဖျက် (WinGo → TRX ပြောင်းစဉ် မမြင်ရသော selected chip bug)
   document.querySelectorAll('#bsChips .bs-chip').forEach(el => {
@@ -5332,7 +5324,7 @@ async function bsPlace() {
   //   4) Engine command ချက်ချင်း ပို့ · 5) Engine ok → result ထွက်ရင် Succeed/Fail ဖြစ်သွားမယ် (Demo လိုပဲ) ·
   //      Engine error → အဲဒီ record Fail ပြောင်း + error toast
   // v1.27 — No-3 — Betting Page manual Bet (Real) = Premium မလိုဘူး
-  // v1.18 — No-5 — Real bet = BigWinMain.html → BigWinBackend.js → CK API (no Firebase manualBets, no API address).
+  // v1.18 — No-5 — Real bet = CkMain.html → CkBackend.js → CK API (no Firebase manualBets, no API address).
   //   1) lock-time guard  2) backend confirms this period is still the open platform round with time left
   //   3) Unpaid row + sheet close + toast  4) POST /api/ck/manualbet → receipt → ok / fail
   const lockAt = betGame === 'trx' ? 12 : 6;
@@ -5661,7 +5653,7 @@ function renderMenu() {
 let accountRef = null, accountHandler = null, lastPremiumActive = null, lastSessionEventTs = null;
 function startAccountListener() {
   stopAccountListener();
-  accountRef = db.ref('bigwin_web_sessions/' + userData.chatId + '/account');
+  accountRef = db.ref('ck_web_sessions/' + userData.chatId + '/account');
   accountHandler = accountRef.on('value', snap => {
     const fresh = snap.val();
     if (!fresh || !userData) return;
@@ -5700,7 +5692,7 @@ async function refreshBalance() {
   showToast(I18N[currentLang].balance_refreshing, 'info', 1800);
   const read = async () => {
     if (!userData) return;
-    const snap = await db.ref('bigwin_web_sessions/' + userData.chatId + '/account').get();
+    const snap = await db.ref('ck_web_sessions/' + userData.chatId + '/account').get();
     const fresh = snap.val();
     if (fresh) {
       const prevPremium = userData.account.premiumActive;
@@ -5732,12 +5724,12 @@ async function refreshBalance() {
 // SetUp page (Home → SetUp) — v1.4
 //   • SetUp Menu: SetUp • Automatic Bet (manual) / Quick SetUp • Automatic Bet
 //   • Quick SetUp Code: lookup + validation — logic ported 1:1 from
-//     bigwinmain.js (QUICK_SETUP_GAME_MAP / SYSTEM_MAP / validateQuickSetupPayload /
+//     ckmain.js (QUICK_SETUP_GAME_MAP / SYSTEM_MAP / validateQuickSetupPayload /
 //     applyQuickSetupPayloadToUserData / buildQuickSetupAbilityList)
 //   • SetUp • Automatic Bet: step-by-step form — design/flow from Quick SetUp
 //     Code.html generator (Name → Game → Bet Amount → Betting System → Abilities)
 //   • Mini information page (System Info + Ability Setting) → Save / Edit / Cancel
-//   • Setup History: User Memory — localStorage per memberId (bigwinWebSetups_{memberId},
+//   • Setup History: User Memory — localStorage per memberId (ckWebSetups_{memberId},
 //     device only) with Game tabs (WinGo 30Sec/1Min/3Min/5Min/TRX 1Min). Payload
 //     shape mirrors quick_setup/codes (betAmount {t,v|base,pct|base,mult},
 //     bettingSystem {t,k} — bs_custom = user B/S pattern) so a saved setup can be
@@ -5745,7 +5737,7 @@ async function refreshBalance() {
 //     beside the Menu button.
 // =====================================================================
 const SU_QS_ROOT = 'quick_setup/codes';
-const SU_CODE_REGEX = /^BW-[0-9A-F]{4}(-[0-9A-F]{4}){3}$/i;
+const SU_CODE_REGEX = /^CK-[0-9A-F]{4}(-[0-9A-F]{4}){3}$/i;
 
 const SU_GAMES = {
   // No-3 — Game ၅ ခုလုံး TRX မှသုံးထားတဲ့ icon နဲ့ တစ်ပုံစံထဲ (fa-coins)
@@ -5756,7 +5748,7 @@ const SU_GAMES = {
   'TRX 1Min': { icon: 'fa-coins' }
 };
 
-// Same keys as bigwinmain.js QUICK_SETUP_SYSTEM_MAP — display names = new Betting
+// Same keys as ckmain.js QUICK_SETUP_SYSTEM_MAP — display names = new Betting
 // System names (No-7), cat = dropdown category (ai/bs/follow/mini/signal/hash/code).
 // NOTE: bbsbbs shows the user's label "BBSSSB Follow Bet Prediction" (engine key stays bbsbbs).
 // ===== V1.4 Fixing Mode gate =====
@@ -5767,7 +5759,7 @@ const V14_ALLOW_IDS = ['6612134641'];
 function v14MemberId() {
   try {
     if (userData && userData.account && userData.account.memberId) return String(userData.account.memberId).trim();
-    const u = JSON.parse(localStorage.getItem('bigwinWebUserData') || '{}');
+    const u = JSON.parse(localStorage.getItem('ckWebUserData') || '{}');
     return String((u && u.account && u.account.memberId) || '').trim();
   } catch (e) { return ''; }
 }
@@ -5790,30 +5782,24 @@ const SU_SYSTEMS = {
   bss: { type: 'follow', cat: 'follow', display: 'BSS Follow Bet Prediction' },
   bbssbb: { type: 'follow', cat: 'follow', display: 'BBSSBB Follow Bet Prediction' },
   bbsbbs: { type: 'follow', cat: 'follow', display: 'BBSSSB Follow Bet Prediction' },
-  wingo30_s1: { type: 'prediction', cat: 'signal', channelKey: 'BIGWIN_WINGO_30', display: 'Wingo30 S-1 Prediction' },
-  wingo30_s2: { type: 'prediction', cat: 'signal', channelKey: 'BIGWIN_WINGO_30_S2', display: 'Wingo30 S-2 Prediction' },
-  wingo30_mini_v11: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN30MINI1_1_HTML', display: 'Wingo30 Mini V1.1 Prediction' },
-  wingo30_mini_v12: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN30MINI1_2_HTML', display: 'Wingo30 Mini V1.2 Prediction' },
-  wingo1_s1: { type: 'prediction', cat: 'signal', channelKey: 'BIGWIN_WINGO_1', display: 'Wingo1 S-1 Prediction' },
-  wingo1_s2: { type: 'prediction', cat: 'signal', channelKey: 'BIGWIN_WINGO_1_S2', display: 'Wingo1 S-2 Prediction' },
-  wingo1_mini_v11: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN1MINI1_1_HTML', display: 'Wingo1 Mini V1.1 Prediction' },
-  wingo1_mini_v12: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN1MINI1_2_HTML', display: 'Wingo1 Mini V1.2 Prediction' },
+  wingo30_s1: { type: 'prediction', cat: 'signal', channelKey: 'CK_WINGO_30', display: 'Wingo30 S-1 Prediction' },
+  wingo30_s2: { type: 'prediction', cat: 'signal', channelKey: 'CK_WINGO_30_S2', display: 'Wingo30 S-2 Prediction' },
+  wingo30_mini_v11: { type: 'prediction', cat: 'mini', channelKey: 'CK30MINI1_1_HTML', display: 'Wingo30 Mini V1.1 Prediction' },
+  wingo30_mini_v12: { type: 'prediction', cat: 'mini', channelKey: 'CK30MINI1_2_HTML', display: 'Wingo30 Mini V1.2 Prediction' },
+  wingo1_s1: { type: 'prediction', cat: 'signal', channelKey: 'CK_WINGO_1', display: 'Wingo1 S-1 Prediction' },
+  wingo1_s2: { type: 'prediction', cat: 'signal', channelKey: 'CK_WINGO_1_S2', display: 'Wingo1 S-2 Prediction' },
+  wingo1_mini_v11: { type: 'prediction', cat: 'mini', channelKey: 'CK1MINI1_1_HTML', display: 'Wingo1 Mini V1.1 Prediction' },
+  wingo1_mini_v12: { type: 'prediction', cat: 'mini', channelKey: 'CK1MINI1_2_HTML', display: 'Wingo1 Mini V1.2 Prediction' },
   trx1_s1: { type: 'prediction', cat: 'signal', channelKey: 'GLOBAL_TRX', display: 'Trx 1 S-1 Prediction' },
   trx1_s2: { type: 'prediction', cat: 'signal', channelKey: 'GLOBAL_TRX_S2', display: 'Trx 1 S-2 Prediction' },
   trx1_mini_v11: { type: 'prediction', cat: 'mini', channelKey: 'GLOBAL_TRX1MINI1_1_HTML', display: 'Trx1 Mini V 1.1 Prediction' },
   trx1_mini_v12: { type: 'prediction', cat: 'mini', channelKey: 'GLOBAL_TRX1MINI1_2_HTML', display: 'Trx1 Mini V 1.2 Prediction' },
-  wingo30_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN30MINI1_3_HTML', display: 'Wingo30 Mini V1.3 Prediction' },
-  wingo1_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN1MINI1_3_HTML', display: 'Wingo1 Mini V1.3 Prediction' },
+  wingo30_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'CK30MINI1_3_HTML', display: 'Wingo30 Mini V1.3 Prediction' },
+  wingo1_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'CK1MINI1_3_HTML', display: 'Wingo1 Mini V1.3 Prediction' },
   trx1_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'GLOBAL_TRX1MINI1_3_HTML', display: 'Trx1 Mini V 1.3 Prediction' },
-  bigwin_wingo30_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN30MINI1_3_HTML', display: 'Wingo30 Mini V1.3 Prediction' },
-  bigwin_wingo1_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN1MINI1_3_HTML', display: 'Wingo1 Mini V1.3 Prediction' },
-  bigwin_trx1_mini_v13: { type: 'prediction', cat: 'mini', channelKey: 'GLOBAL_TRX1MINI1_3_HTML', display: 'Trx1 Mini V 1.3 Prediction' },
-  wingo30_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN30MINI1_4_HTML', display: 'Wingo30 Mini V1.4 Prediction' },
-  wingo1_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN1MINI1_4_HTML', display: 'Wingo1 Mini V1.4 Prediction' },
+  wingo30_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'CK30MINI1_4_HTML', display: 'Wingo30 Mini V1.4 Prediction' },
+  wingo1_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'CK1MINI1_4_HTML', display: 'Wingo1 Mini V1.4 Prediction' },
   trx1_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'GLOBAL_TRX1MINI1_4_HTML', display: 'Trx1 Mini V 1.4 Prediction' },
-  bigwin_wingo30_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN30MINI1_4_HTML', display: 'Wingo30 Mini V1.4 Prediction' },
-  bigwin_wingo1_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'BIGWIN1MINI1_4_HTML', display: 'Wingo1 Mini V1.4 Prediction' },
-  bigwin_trx1_mini_v14: { type: 'prediction', cat: 'mini', channelKey: 'GLOBAL_TRX1MINI1_4_HTML', display: 'Trx1 Mini V 1.4 Prediction' },
   wingo30_code_pred: { type: 'prediction', cat: 'hash', channelKey: 'CODE_PREMIUM_WINGO30', display: 'WinGo 30Sec Premium Code Prediction' },
   wingo1_code_pred: { type: 'prediction', cat: 'hash', channelKey: 'CODE_PREMIUM_WINGO1', display: 'WinGo 1Min Premium Code Prediction' },
   trx1_hash_pred: { type: 'prediction', cat: 'hash', channelKey: 'CODE_HASH_TRX1', display: 'Trx 1 Hash Value Prediction' },
@@ -5870,7 +5856,7 @@ const SU_ABILITY_FORM = [
   { key: 'pm', label: 'Profit Mod', icon: 'fa-chart-column', grp: 7 }
 ];
 
-let suMode = localStorage.getItem('bigwinSetupMode') || '';
+let suMode = localStorage.getItem('ckSetupMode') || '';
 let suPending = null;   // Confirm လုပ်ထားတဲ့ setup — Save/Edit/Cancel မှာ သုံးမယ်
 let suEditingId = null; // No-10 — History ကနေ Edit လုပ်နေတဲ့ SetUp ရဲ့ id (Save မှာ အစားထိုး update ဖြစ်မယ်)
 // No-10 — မူလအတိုင်း (Save ပြီးရင် / အစကနေ ပြန်စရင်) — Name/Bet Amount None · Ability အားလုံး Disabled
@@ -5904,7 +5890,7 @@ function suSetMultVal(v) { suState.multVal = v; }
 function suSetBs(v) { suState.bsCustom = v; suValidateBsLive(); }
 
 // ---- Base Amount — game အလိုက် (WinGo → 10 ကနေစ · TRX → 100 ကနေစ) ----
-function suGameBase() { return 10; }
+function suGameBase() { return suState.game === 'TRX 1Min' ? 100 : 10; }
 function suUpdateBaseMins() {
   const b = suGameBase();
   ['suRiskBase', 'suMultBase'].forEach(id => { const el = $(id); if (el) { el.min = b; el.step = b; } });
@@ -5986,7 +5972,7 @@ document.addEventListener('click', function (e) { if (!e.target.closest || (!e.t
 // ---- SetUp Menu — mode select ----
 function selectSetupMode(mode) {
   suMode = mode;
-  localStorage.setItem('bigwinSetupMode', mode);
+  localStorage.setItem('ckSetupMode', mode);
   applySetupModeUI();
 }
 function applySetupModeUI() {
@@ -5999,7 +5985,7 @@ function applySetupModeUI() {
   $('manualFlow').style.display = manualSel ? '' : 'none';
 }
 
-// ---- helpers: expiry / usage limit (port of bigwinmain.js) ----
+// ---- helpers: expiry / usage limit (port of ckmain.js) ----
 function suNormalizeExpiry(rawExpiry, createdAt) {
   if (rawExpiry === undefined || rawExpiry === null) return 0;
   if (typeof rawExpiry === 'number') return rawExpiry;
@@ -6040,7 +6026,7 @@ function suLoseSysDisabledIdx(game) {
 function suValidateQuickPayload(data) {
   const L = I18N[currentLang];
   const platform = String(data.platform || '').toLowerCase();
-  if (platform !== 'bigwin') return { valid: false, msg: L.st_q_platform };
+  if (platform !== 'ck') return { valid: false, msg: L.st_q_platform };
   if (data.active === false) return { valid: false, msg: L.st_q_revoked };
   const expiryTs = suNormalizeExpiry(data.expiry, data.createdAt);
   if (expiryTs > 0 && Date.now() > expiryTs * 1000) {
@@ -6251,10 +6237,10 @@ function suInfoPanelHtml(model, forHistory) {
 
 // ---- Save / Edit / Cancel ----
 // History — User Memory (localStorage per memberId) — ဒီ device ထဲမှာပဲ သိမ်းမယ်
-// (Firebase bigwin_web_setups မသုံးတော့ဘူး → PERMISSION_DENIED မဖြစ်တော့ဘူး · တစ်ခြား User မမြင်ရဘူး)
+// (Firebase ck_web_setups မသုံးတော့ဘူး → PERMISSION_DENIED မဖြစ်တော့ဘူး · တစ်ခြား User မမြင်ရဘူး)
 function suSetupsKey() {
   const mid = userData && userData.account && userData.account.memberId ? userData.account.memberId : (userData ? userData.chatId : null);
-  return mid ? 'bigwinWebSetups_' + mid : null;
+  return mid ? 'ckWebSetups_' + mid : null;
 }
 function suLoadSetups() {
   const k = suSetupsKey();
@@ -6795,7 +6781,7 @@ function suLoseSysTargetOf(game, key, idx) {
 function manualCancel() {
   suResetAll();
   suMode = null;
-  localStorage.removeItem('bigwinSetupMode');
+  localStorage.removeItem('ckSetupMode');
   applySetupModeUI();
   try { $('setupMenuCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
 }
@@ -7084,7 +7070,7 @@ function suEditSetup(id) {
   if (cats.indexOf(st.sysCat) === -1) st.sysCat = cats[0];
   // v1.24 — No-1 — category gate ဖြုတ်ပြီး — Safe/Profit Mod ဘယ် system မှာမဆို ဖွင့်ထားနိုင်မယ်
   suMode = 'manual';
-  localStorage.setItem('bigwinSetupMode', 'manual');
+  localStorage.setItem('ckSetupMode', 'manual');
   applySetupModeUI();
   $('quickInfoWrap').style.display = 'none'; $('quickInfoWrap').innerHTML = '';
   $('quickCodeCard').style.display = '';
@@ -7157,12 +7143,12 @@ function renderAll() {
 // =====================================================================
 document.addEventListener('DOMContentLoaded', async () => {
   applyFontScale();   // No-2 — Text Size Small အမြဲတမ်း
-  applyTheme((localStorage.getItem('bigwinTheme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark');
+  applyTheme((localStorage.getItem('ckTheme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark');
   applyLang();
   renderAll();
   // Remember — အမှန်ခြစ်ထားခဲ့ရင် ဖုန်း + Password + Member ID prefill (ပြန်ရိုက်စရာမလို)
   try {
-    const rem = JSON.parse(localStorage.getItem('bigwinRemember') || 'null');
+    const rem = JSON.parse(localStorage.getItem('ckRemember') || 'null');
     if (rem) {
       $('loginPhone').value = rem.phone || '';
       $('loginPassword').value = deobfStr(rem.password) || '';   // v1.22 — B-3.2 — obfuscated restore
