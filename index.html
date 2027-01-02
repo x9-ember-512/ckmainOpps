@@ -2836,9 +2836,15 @@ async function doLogin() {
   btn.disabled = true; btn.textContent = I18N[currentLang].signing_in;
   setLoginStatus(I18N[currentLang].login_checking);
 
-  // v1.22 — B-3.3 — chatId/runId = Date.now() အခြေခံ — tab နှစ်ခု တစ်ပြိုင်နက် တိုက်ဆိုင်နိုင်သည် —
-  //   random suffix ထည့် (collision လုံးဝမဖြစ်ရအောင်)
-  const chatId = 'ckw' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  // Round-12 No.3 — chatId ကို Device Memory ထဲမှာ account အလိုက် သိမ်း — logout/re-login ပြန်ဝင်လည်း
+  //   ခဏတာ chatId အသစ် မဖြစ်တော့ဘူး (ck_web_logs အဟောင်း · Auto Betting List · Setup တွေ မပျောက်ရ)
+  const acctChatKey = 'ckChat_' + ckDigitsOnly(digits) + '_' + (noMember ? '' : ckDigitsOnly(memberId));
+  let chatId = null;
+  try { chatId = localStorage.getItem(acctChatKey); } catch (e) {}
+  if (!chatId) {
+    chatId = 'ckw' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(acctChatKey, chatId); } catch (e) {}
+  }
   loginReqId = 'ckweb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
   const ref = db.ref('ck_web_login/' + loginReqId);
   loginJobRef = ref;
@@ -2983,6 +2989,7 @@ function enterApp() {
   engineApiPing();   // v1.15 — No-5 — Engine Web API reachable check (Real Auto Betting start မှာ တိတိကျကျ error ပြဖို့)
   watchLive();
   loadSetupsLocal();   // Setup History — User Memory (localStorage, device အတွင်းပဲ)
+  ckLoadSavedRunsLocal();   // Round-12 No.3 — Auto Betting List — Device Memory
   updatePremiumGate();
   renderAll();
   renderMenu();
@@ -3119,6 +3126,49 @@ let logsCache = {};
 let logFilter = 'all';
 let savedRunIds = JSON.parse(localStorage.getItem('ckRunIds') || '[]');
 
+// Round-12 No.3 — Device Memory — Setup/Auto List ကို device + account အလိုက် အမြဲတမ်းသိမ်း
+function ckDigitsOnly(s) { return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+function ckDeviceId() {
+  try {
+    let d = localStorage.getItem('ckDeviceId');
+    if (!d) { d = 'dev_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('ckDeviceId', d); }
+    return d;
+  } catch (e) { return 'dev'; }
+}
+function ckUserMemId() {
+  const a = (userData && userData.account) || {};
+  const mid = ckDigitsOnly(a.memberId);
+  const ph = ckDigitsOnly(a.phone);
+  if (mid) return 'm' + mid;
+  if (ph) return 'p' + ph;
+  return ckDeviceId();
+}
+function ckMemKey(prefix) { return prefix + '_' + ckUserMemId(); }
+function ckLoadSavedRunsLocal() {
+  try {
+    const sr = JSON.parse(localStorage.getItem(ckMemKey('ckRunIds')) || '[]') || [];
+    sr.concat(savedRunIds || []).forEach(r => { if (r && savedRunIds.indexOf(r) === -1) savedRunIds.push(r); });
+    savedRunIds = savedRunIds.slice(0, 8);
+  } catch (e) {}
+}
+// Auto Betting List — run logs snapshot ကို Device Memory ထဲ သိမ်း (reopen / re-login မှာလည်း မပျောက်ရ)
+let ablLocalRuns = null;
+function ablLocalLoad() {
+  if (ablLocalRuns) return ablLocalRuns;
+  try { ablLocalRuns = JSON.parse(localStorage.getItem(ckMemKey('ckAbRuns')) || '{}') || {}; } catch (e) { ablLocalRuns = {}; }
+  return ablLocalRuns;
+}
+function ablLocalSaveRun(runId, chatId, entries) {
+  if (!runId || !entries) return;
+  try {
+    const all = ablLocalLoad();
+    all[runId] = { chatId: chatId || '', ts: Date.now(), entries: entries };
+    const ids = Object.keys(all).sort((a, b) => ((all[b] && all[b].ts) || 0) - ((all[a] && all[a].ts) || 0));
+    if (ids.length > 12) ids.slice(12).forEach(id => delete all[id]);
+    localStorage.setItem(ckMemKey('ckAbRuns'), JSON.stringify(all));
+  } catch (e) {}
+}
+
 // v1.15 — No-5 — Live state handler — Firebase listener (Demo) + HTTP API polling (Real) နှစ်ခုလုံး
 //   တစ်နေရာတည်းမှာ ခေါ်မယ် — updateRunningUI ဖျက်ပြီးသား (No-4) — Auto Betting Page sync နဲ့ပဲ ပြမယ်
 function applyLiveState(ls) {
@@ -3171,6 +3221,7 @@ function attachLogs(runId) {
   logsRef = db.ref('ck_web_logs/' + userData.chatId + '/' + runId).limitToLast(150);
   logsHandler = logsRef.on('value', snap => {
     logsCache[runId] = snap.val() || {};
+    try { ablLocalSaveRun(runId, userData && userData.chatId, logsCache[runId]); } catch (e) {}   // Round-12 No.3 — Device Memory
     renderLogs();
     abOnLogs();      // Round-11 No-2 — Betting History + Terminal Logs + Statistics live update
     abNotifyLogs(runId);   // No.5 — Auto Betting notifications
@@ -3179,8 +3230,8 @@ function attachLogs(runId) {
 function stopLogs() { if (logsRef && logsHandler) { try { logsRef.off('value', logsHandler); } catch (e) {} } logsRef = null; logsHandler = null; }
 
 function rememberRun(runId) {
-  savedRunIds = [runId].concat(savedRunIds.filter(r => r !== runId)).slice(0, 5);
-  localStorage.setItem('ckRunIds', JSON.stringify(savedRunIds));
+  savedRunIds = [runId].concat(savedRunIds.filter(r => r !== runId)).slice(0, 8);
+  try { localStorage.setItem('ckRunIds', JSON.stringify(savedRunIds)); localStorage.setItem(ckMemKey('ckRunIds'), JSON.stringify(savedRunIds)); } catch (e) {}
 }
 function sortLogEntries(entries) {
   return Object.entries(entries || {}).map(([id, e]) => Object.assign({ id }, e)).sort((a, b) => (a.ts || 0) - (b.ts || 0));
@@ -3248,8 +3299,11 @@ document.addEventListener('click', e => { if (bellOpen && !e.target.closest('#be
 let ablCache = {}, ablLoading = {}, ablOpenId = null, ablTab = 'bh', ablList = [];
 function ablRuns() {
   const ids = [];
-  if (currentRunId) ids.push(currentRunId);
-  (savedRunIds || []).forEach(r => { if (ids.indexOf(r) === -1) ids.push(r); });
+  const add = r => { if (r && ids.indexOf(r) === -1) ids.push(r); };
+  if (currentRunId) add(currentRunId);
+  (savedRunIds || []).forEach(add);
+  const loc = ablLocalLoad();
+  Object.keys(loc).sort((a, b) => ((loc[b] && loc[b].ts) || 0) - ((loc[a] && loc[a].ts) || 0)).forEach(add);
   return ids.slice(0, 8);
 }
 async function renderAblList() {
@@ -3260,13 +3314,17 @@ async function renderAblList() {
   const runningNow = !!(liveState && (liveState.state === 'running' || liveState.state === 'starting'));
   const ids = ablRuns().filter(rid => !(runningNow && rid === currentRunId));
   if (!ids.length) { box.innerHTML = '<div class="empty-note">' + t('Auto Betting Data မရှိသေးပါ။ Run စတင်ပါ။', 'No Auto Betting data yet. Start a run first.') + '</div>'; return; }
+  const locAll = ablLocalLoad();
   await Promise.all(ids.map(async rid => {
     if (ablCache[rid] || ablLoading[rid]) return;
     ablLoading[rid] = true;
+    const loc = locAll[rid];
     try {
       if (rid === currentRunId && logsCache[rid]) { ablCache[rid] = logsCache[rid]; return; }
-      const snap = await db.ref('ck_web_logs/' + userData.chatId + '/' + rid).limitToLast(400).once('value');
+      if (loc && loc.entries && Object.keys(loc.entries).length) { ablCache[rid] = loc.entries; return; }   // Device Memory — ချက်ချင်း
+      const snap = await db.ref('ck_web_logs/' + ((loc && loc.chatId) || userData.chatId) + '/' + rid).limitToLast(400).once('value');
       ablCache[rid] = snap.val() || {};
+      if (Object.keys(ablCache[rid]).length) ablLocalSaveRun(rid, (loc && loc.chatId) || userData.chatId, ablCache[rid]);
     } catch (e) { ablCache[rid] = {}; }
     finally { delete ablLoading[rid]; }
   }));
@@ -4133,15 +4191,26 @@ function abTrxHashLookup(period) {
   return '';
 }
 // No.5 — Auto Betting notifications — log အသစ်ဝင်လာတိုင်း Bet Success / Win +K / Lose -K / Skip
+// No.1 (Round-12) — backend က Unpaid log row တစ်ခုတည်းကို WIN/LOSE ပြောင်း (update) လို့
+//   id အသစ်တင်မဟုတ်ဘဲ outcome ပြောင်းတာကိုပါ ချက်ချင်း notification ပြရမယ်
 let abNotifSeen = {};
 function abNotifyLogs(runId) {
   if (!runId) return;
   const raw = logsCache[runId] || {};
   const entries = Object.keys(raw).map(k => Object.assign({ id: k }, raw[k] || {})).sort((a, b) => (a.ts || 0) - (b.ts || 0));
   let seen = abNotifSeen[runId];
-  if (!seen) { abNotifSeen[runId] = new Set(entries.map(e => e.id)); return; }   // ပထမဆုံးဖတ်ချိန် — အဟောင်း မပြ
-  const fresh = entries.filter(e => e.kind === 'bet' && !seen.has(e.id));
-  fresh.forEach(e => seen.add(e.id));
+  if (!seen) {
+    seen = {}; entries.forEach(e => { if (e.kind === 'bet') seen[e.id] = e.outcome || ''; });
+    abNotifSeen[runId] = seen;
+    return;   // ပထမဆုံးဖတ်ချိန် — အဟောင်း မပြ
+  }
+  const fresh = [];
+  entries.forEach(e => {
+    if (e.kind !== 'bet') return;
+    const oc = e.outcome || '';
+    const prev = seen[e.id];
+    if (prev !== oc) { seen[e.id] = oc; fresh.push(e); }   // id အသစ် သို့ outcome ပြောင်း (Unpaid → WIN/LOSE)
+  });
   const keys = Object.keys(abNotifSeen);
   if (keys.length > 8) keys.slice(0, keys.length - 8).forEach(k => { if (k !== runId) delete abNotifSeen[k]; });
   if (!fresh.length) return;
@@ -4399,6 +4468,9 @@ let betPrevFirst = {};   // နောက်ဆုံးတွေ့ထားတ�
 // v1.16 — No-4 — Countdown anchor — Result အသစ် History ထဲ ပထမဆုံး မြင်ရတဲ့ အချိန် (gameKey → ms) ·
 //   ဒီအချိန်ကနေ အပြည့်အစပ် (30/60) ကနေ ပြန်ဆုတ်မယ် — Result မတိုးရင် 00:00 မှာ ရပ်စောင့်မယ်
 let betCdAnchor = {};
+// Round-12 No.2 — Result History အသစ်နဲ့ Lucky Card 00:00 တစ်ချိန်တည်း — ရလဒ်စောစောရောက်ရင် စောင့်ထား · 00:00 မှာ result + Win/Lose ပြ
+let betZeroUntil = {};     // gameKey → ms — result ပေါ်ချိန် 00:00 ကို ခဏပြ
+let betPendingFeed = {};   // gameKey → { list } — round မကုန်သေးပဲ ရောက်လာတဲ့ ရလဒ်အသစ်
 let betTimerIv = null;   // Lucky Card countdown interval
 // v1.22 — B-2.1 — betTimerIv clear — logout ပြီးရင် 500ms tick + RPC /issue poll ဆက်မလုပ်ရအောင်
 function stopBetTicker() { if (betTimerIv) { clearInterval(betTimerIv); betTimerIv = null; } }
@@ -4583,6 +4655,30 @@ function betOnShow() {
   abSyncModeUI();   // Round-11 No-2 — Screen ပြန်ဖွင့်တိုင်း လက်ရှိ mode (Betting/Auto) ချက်ချင်း ပြမယ်
 }
 
+// Round-12 No.2 — ရလဒ်အသစ်ကို apply (Result History + Auto Win/Lose + countdown anchor တစ်ချိန်တည်း)
+function betApplyNewList(gameKey, list, quietZero) {
+  const gdef = BET_GAMES.find(x => x.key === gameKey);
+  if (!gdef || !list || !list.length) return;
+  const firstP = betPeriodOf(gdef.type, list[0]);
+  betPrevFirst[gameKey] = firstP;
+  betCdAnchor[gameKey] = Date.now();
+  betHoldStart[gameKey] = 0;
+  if (!quietZero) betZeroUntil[gameKey] = Date.now() + 900;   // 00:00 ကို result နဲ့ တစ်ချိန်တည်း ခဏပြ
+  delete betPendingFeed[gameKey];
+  betCache[gameKey] = list;
+  betSettleGame(gameKey, list);
+  if (gameKey === betGame) { betSetDot('connected'); betRenderTable({ anim: 'auto' }); if (histTab === 'chats') betRenderChats(); }
+  if (gameKey === abGameKey()) betUpdateLuckyPeriod();
+  if (gameKey === 'trx') { try { abRenderBetHist(); } catch (e) {} }
+}
+// Round-12 No.2 — round ကုန် (countdown 00:00) ရောက်မှ စောင့်ထားတဲ့ ရလဒ်ကို apply
+function betFlushPending(key) {
+  const p = betPendingFeed[key];
+  if (!p) return;
+  if (betCdFor(key) > 0) return;
+  betApplyNewList(key, p.list);
+}
+
 // Game ၃ ခုလုံးမှာ Listener အမြဲဖွင့်ထား — ဘယ် Game ကို ပြောင်းပြောင်း လက်ရှိ CD နေရာကို ချက်ချင်း တိတိကျကျ သိမယ်
 function betEnsureListeners() {
   if (!betResultsInit()) { betSetDot('error'); return; }
@@ -4597,13 +4693,15 @@ function betEnsureListeners() {
           // v1.28 — A — platform /results ကနေ အရင်ရောက်ထားတဲ့ ရလဒ်အသစ်ကို feed list က မဖျက်ရအောင် ပေါင်းထားတဲ့ list ကို သုံးမယ်
           const merged = betMergeFeed(g.key, g.type, list);
           const firstP = betPeriodOf(g.type, merged[0]);
-          // v1.16 — No-4 — Result အသစ် History တိုးတာနဲ့ ဒီအချိန်ကို anchor ထားမယ် —
-          //   2Sec ကျန်နေရင်တောင် Result ရောက်ရင် ချက်ချင်း အပြည့်အစပ် (30/60) ကနေ ပြန်စမယ်
-          if (betPrevFirst[g.key] !== firstP) {
-            betPrevFirst[g.key] = firstP;
-            betCdAnchor[g.key] = Date.now();
-            betHoldStart[g.key] = 0;   // No.1 — result အသစ် ရောက် → hold ပြန်လွှတ်
+          const hadPrev = betPrevFirst[g.key] !== undefined;
+          if (firstP !== betPrevFirst[g.key] && hadPrev) {
+            // Round-12 No.2 — ရလဒ်အသစ် — round မကုန်သေးရင် စောင့်ထား (00:00 ရောက်မှ Result History/Auto မှာ တစ်ချိန်တည်းပြ)
+            betPendingFeed[g.key] = { list: merged };
+            if (betCdFor(g.key) > 0) return;
+            betApplyNewList(g.key, merged);
+            return;
           }
+          if (!hadPrev) { betApplyNewList(g.key, merged, true); return; }
           betCache[g.key] = merged;
           betSettleGame(g.key, merged);   // Round-8 No-5 — unpaid bet တွေကို ရလဒ်နဲ့ အလိုအလျောက် စစ်မယ်
           if (g.key === betGame) { betSetDot('connected'); betRenderTable({ anim: 'auto' }); if (histTab === 'chats') betRenderChats(); }
@@ -4671,8 +4769,8 @@ async function platIssuePoll() {
           platIssue[k] = pi;
           if (!prev || prev.issueNumber !== pi.issueNumber) {
             // No.1 — issue အသစ် → countdown anchor/hold reset (00:00 မှာ ပိတ်မနေရ)
+            // Round-12 No.2 — betPrevFirst ကို result feed ကပဲ ထိန်းမယ် (platform issue နဲ့ မရောရ)
             betCdAnchor[k] = Date.now(); betHoldStart[k] = 0;
-            betPrevFirst[k] = pi.issueNumber;
             if (k === betGame) betUpdateLuckyPeriod();
             abRenderPredLine();
           }
@@ -4692,14 +4790,16 @@ function periodOfLuckyCard(key) {
   return (list && list.length && g) ? betLuckyPeriodOf(g.type, list[0]) : '';
 }
 function betCdFor(key) {
+  // Round-12 No.2 — Result အသစ်နဲ့ 00:00 တစ်ချိန်တည်း — result apply ချိန်မှာ 00:00 ကို ခဏပြ
+  if (betZeroUntil[key] && Date.now() < betZeroUntil[key]) return 0;
   const pi = platIssue[key];
   // No.1 — platform round ပြီးသွားချိန် (endAt) ကုန်နေရင် ဒီ pi ကို မယုံ — anchor path ပြန်သုံး
   if (pi && pi.endAt && Date.now() - pi.at < 12000 && pi.endAt > Date.now() - 1000) {
-    // v1.29 — Sync — Result မရသေးခင် 00:00 မှာ ရပ်စောင့် (အများဆုံး 8s) — Result ရောက်တာနဲ့ ကျန်စက္ကန့်ကနေ ချက်ချင်းဆက်
-    //   Clock နဲ့ History/Period/Lucky Card ဂဏန်းတွေ တစ်ပြိုင်နက် ပြောင်းမယ် — Lock အချိန်လည်း platform အတိုင်း အတိအကျ
+    // v1.29 — Sync — Result မရသေးခင် 00:00 မှာ ရပ်စောင့် — Result ရောက်တာနဲ့ ကျန်စက္ကန့်ကနေ ချက်ချင်းဆက်
+    // Round-12 No.2 — hold 8s → 20s (cooldown အသစ်မစခင် result ပေါ်ရမယ်)
     if (betPendingPeriod(key)) {
       if (!betHoldStart[key]) betHoldStart[key] = Date.now();
-      if (Date.now() - betHoldStart[key] < 8000) return 0;
+      if (Date.now() - betHoldStart[key] < 20000) return 0;
     } else if (betHoldStart[key]) betHoldStart[key] = 0;
     return Math.max(0, Math.min(BET_CD[key], Math.ceil((pi.endAt - Date.now()) / 1000)));
   }
@@ -4711,6 +4811,8 @@ function betCdFor(key) {
 function betTickTimer() {
   const s1 = $('lcS1'), s2 = $('lcS2');
   if (!s1 || !s2) return;
+  // Round-12 No.2 — countdown 00:00 ရောက်ရင် စောင့်ထားတဲ့ ရလဒ် apply (Result History + Auto Win/Lose တစ်ချိန်တည်း)
+  try { const ak0 = abGameKey(); betFlushPending(betGame); if (ak0 !== betGame) betFlushPending(ak0); } catch (e) {}
   const cd = betCdFor(betGame);
   const ss = String(cd).padStart(2, '0');
   s1.textContent = ss[0];
@@ -5624,12 +5726,16 @@ function betMergeResults(gameKey, incoming) {
     fresh.push(r);
   });
   if (!fresh.length && !changed) return false;
-  betCache[gameKey] = fresh.concat(next);
-  const firstP = betPeriodOf(gdef.type, fresh.length ? fresh[0] : (next[0] || old[0] || null));
-  if (fresh.length && betPrevFirst[gameKey] !== firstP) {   // feed listener လိုပဲ — countdown anchor ချက်ချင်း update
-    betPrevFirst[gameKey] = firstP;
-    betCdAnchor[gameKey] = Date.now();
+  const nextList = fresh.concat(next);
+  const firstP = betPeriodOf(gdef.type, nextList[0]);
+  if (fresh.length && betPrevFirst[gameKey] !== firstP && betPrevFirst[gameKey] !== undefined) {
+    // Round-12 No.2 — round မကုန်သေးရင် စောင့်ထား · ကုန်မှ apply (00:00 နဲ့ တစ်ချိန်တည်း)
+    if (betCdFor(gameKey) > 0) { betPendingFeed[gameKey] = { list: nextList }; return false; }
+    betApplyNewList(gameKey, nextList);
+    return true;
   }
+  betCache[gameKey] = nextList;
+  if (fresh.length && betPrevFirst[gameKey] === undefined) { betApplyNewList(gameKey, nextList, true); return true; }
   return true;
 }
 
@@ -5683,7 +5789,7 @@ async function betFetchResultsNow(gameKey) {
         }
       } catch (e) { /* Engine API offline — နောက်တစ်ကြိမ် ထပ်ယူမယ် */ }
       const nowLatest = betLatestPeriod(gameKey);
-      if (want === null || (nowLatest !== null && nowLatest >= want)) return;   // ရလဒ်အသစ် ရပြီ — ရပ်
+      if (want === null || (nowLatest !== null && nowLatest >= want) || betPendingFeed[gameKey]) return;   // ရလဒ်အသစ် ရပြီ (သို့) စောင့်ထားပြီ — ရပ်
       if (typeof document !== 'undefined' && document.hidden) return;   // tab နောက်ကွယ် — ရပ်
       await new Promise(r2 => setTimeout(r2, 1000));
     }
@@ -6347,13 +6453,29 @@ function suInfoPanelHtml(model, forHistory) {
 // History — User Memory (localStorage per memberId) — ဒီ device ထဲမှာပဲ သိမ်းမယ်
 // (Firebase ck_web_setups မသုံးတော့ဘူး → PERMISSION_DENIED မဖြစ်တော့ဘူး · တစ်ခြား User မမြင်ရဘူး)
 function suSetupsKey() {
-  const mid = userData && userData.account && userData.account.memberId ? userData.account.memberId : (userData ? userData.chatId : null);
-  return mid ? 'ckWebSetups_' + mid : null;
+  // Round-12 No.3 — chatId မဟုတ်ဘဲ device + account (memberId/phone/device) နဲ့ သိမ်း — ဘယ်တော့မှ မပျောက်ရ
+  return ckMemKey('ckWebSetups');
 }
 function suLoadSetups() {
   const k = suSetupsKey();
   if (!k) return {};
-  try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; }
+  let map = {};
+  try { map = JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { map = {}; }
+  // အဟောင်း key (ckWebSetups_{memberId/old chatId}) တွေ ရှိရင် ပေါင်းထည့် — Setup အဟောင်း မပျောက်ရ
+  try {
+    let migrated = false;
+    for (let i = 0; i < localStorage.length; i++) {
+      const lk = localStorage.key(i);
+      if (!lk || lk.indexOf('ckWebSetups_') !== 0 || lk === k) continue;
+      let old = null;
+      try { old = JSON.parse(localStorage.getItem(lk) || '{}'); } catch (e) { old = null; }
+      if (old && typeof old === 'object') {
+        Object.keys(old).forEach(id => { if (!map[id]) { map[id] = old[id]; migrated = true; } });
+      }
+    }
+    if (migrated) { try { localStorage.setItem(k, JSON.stringify(map)); } catch (e) {} }
+  } catch (e) {}
+  return map;
 }
 function suPersistSetups(map) {
   const k = suSetupsKey();
